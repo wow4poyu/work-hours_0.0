@@ -106,7 +106,7 @@ a.lnk{color:var(--ac);text-decoration:none}
 .av{width:52px;height:52px;border-radius:50%;background:var(--ac);color:#04121f;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .sbar{display:flex;align-items:center;justify-content:space-between;gap:8px}.sbar b{font-size:17px}
 .sw{display:flex;gap:8px}
-</style></head><body><div id="app"><div class="hd"><h1 id="h"></h1><button id="rf" class="rfb" onclick="refreshAll()" aria-label="重新整理" title="重新整理"><svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button></div><div id="ptr"><div class="chip"><svg viewBox="0 0 24 24"><path id="ptrp" d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></svg><span id="ptrt">下拉重新整理</span></div></div><main id="v"></main>
+</style></head><body><div id="app"><div class="hd"><h1 id="h"></h1></div><div id="ptr"><div class="chip"><svg viewBox="0 0 24 24"><path id="ptrp" d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></svg><span id="ptrt">下拉重新整理</span></div></div><main id="v"></main>
 <nav><span id="navbg"></span><svg id="navsvg"></svg><span id="pill"></span><button data-t="settings"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span>設定</span></button><button data-t="dev"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg><span>開發中</span></button><button data-t="home"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>首頁</span></button><button data-t="input"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg><span>輸入</span></button><button data-t="stats"><svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg><span>統計</span></button></nav></div>
 <script src="config.js"></script>
 <script>
@@ -144,7 +144,7 @@ function settings(){
  <div class="c sg">${setRow('sync','☁️','#3b82f6','雲端同步',syncVal)}</div>
  <div class="c sg">${setRow('theme','🌗','#1f2937','外觀主題',themeName)}${setRow('links','🔗','#22c55e','打卡連結',getPref('links')?'自動開啟':'關閉')}</div>
  <div class="c sg">${setRow('backup','💾','#f59e0b','備份與還原','')}</div>
- <div class="c sg">${setRow('about','ℹ️','#6b7280','關於','alpha.3')}</div>`;
+ <div class="c sg">${setRow('about','ℹ️','#6b7280','關於','alpha.4')}</div>`;
  const sec=setSec;
  if(sec=='acct')return setBar('目前身分')+`<div class="c" style="text-align:left"><div class="sm" style="line-height:2">姓名：<b style="color:var(--tx)">${esc(u.name||'')}</b><br>學號：<b style="color:var(--tx)">${esc(u.id||'')}</b><br>暱稱：<b style="color:var(--tx)">${esc(u.nick||'')}</b><br>組別：<b style="color:var(--tx)">${esc(u.group||'—')}</b>${u.admin?' <b style="color:var(--bad)">管理員</b>':''}</div></div><button class="c" style="text-align:center;color:var(--bad);border-color:var(--bad)" onclick="if(confirm_('登出後需要重新驗證學號，打卡紀錄不會被刪除。確定登出？')){S.user=null;setSec='';save();render()}">登出</button>`;
  if(sec=='sync')return setBar('雲端同步')+`<div class="c" style="text-align:left"><div class="sm" style="margin-bottom:10px">${syncLine()}</div><button class="gh" onclick="syncNow().then(()=>render())">立即同步</button></div>`+`<button class="c" style="text-align:left;color:var(--bad);border-color:var(--bad)" onclick="resetLocal()">清除本機資料並重新從雲端同步<div class="sm" style="margin-top:4px;color:var(--mu)">只清除這支手機的資料，雲端紀錄不會被刪除；資料有問題時用這個。</div></button>`;
@@ -156,7 +156,7 @@ function settings(){
  ${impMsg?`<p class="sm" style="margin:8px 0 0">${esc(impMsg)}</p>`:''}
  ${p?`<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><div class="sm" style="line-height:1.7">檔案：${esc(p.name)}<br>打卡 <b>${p.logs.length}</b> 筆${p.dropped?`（略過 ${p.dropped} 筆舊學期）`:''}${rg.length?`・${FD(rg[0])} ～ ${FD(rg[rg.length-1])}`:''}<br>加保 <b>${Object.keys(p.declared).length}</b> 個月・上期累計 <b>${f(p.carry)}</b> hr</div><div class="row" style="gap:8px;margin-top:8px"><button class="sb ok2" onclick="applyImp('merge')">合併</button><button class="sb bad2" onclick="applyImp('replace')">覆蓋</button><button class="sb" onclick="imp=null;render()">取消</button></div></div>`:''}
  <details style="margin-top:8px"><summary class="sm" style="cursor:pointer">說明</summary><p class="sm" style="margin:6px 0 0;line-height:1.7">匯出：把紀錄存成檔案，可備份或換手機。<br>匯入：選取本 App 匯出的 .json 或 .csv，確認筆數後選擇方式。<br><b>合併</b>：保留現有資料，只新增沒有的打卡紀錄與尚未設定的月份。<br><b>覆蓋</b>：用檔案內容取代現有的打卡、加保時數與上期累計。</p></details></div>`;
- return setBar('關於')+`<div class="c" style="text-align:left"><div class="sm" style="line-height:2.2">首次使用：<b style="color:var(--tx)">${S.first.replace(/-/g,'.')}</b><br>版本：<b style="color:var(--tx)">alpha.3</b><br>開發者：<b style="color:var(--tx)">PoYu</b></div></div>`}
+ return setBar('關於')+`<div class="c" style="text-align:left"><div class="sm" style="line-height:2.2">首次使用：<b style="color:var(--tx)">${S.first.replace(/-/g,'.')}</b><br>版本：<b style="color:var(--tx)">alpha.4</b>（${BUILD}）<br>開發者：<b style="color:var(--tx)">PoYu</b></div></div><button class="gh" onclick="checkUpdate(true)">檢查更新</button>`}
 
 function dl(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){alert('匯出失敗，請用手機瀏覽器或已安裝的 App 開啟')}}
 function exportJSON(){dl('上班時數備份_'+ld(Date.now())+'.json',JSON.stringify({app:'work-hours',v:1,exported:new Date().toISOString(),data:{carry:S.carry,declared:S.declared,logs:S.logs}},null,1),'application/json')}
@@ -308,7 +308,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()}
 setInterval(()=>{if(!document.hidden)syncNow()},60000);
 
 // ===== 管理員介面（組別 SSS）=====
-let AD={v:'dash',data:null,pid:null,person:null,ann:null,task:null,filter:'全部',month:'',busy:false,fail:'',msg:'',edKey:null,edLog:null,annRow:0,cur:[],saving:false};
+let AD={scope:'month',v:'dash',data:null,pid:null,person:null,ann:null,task:null,filter:'全部',month:'',busy:false,fail:'',msg:'',edKey:null,edLog:null,annRow:0,cur:[],saving:false};
 const adTabs=[['dash','總覽'],['people','人員'],['ann','公告'],['task','任務']];
 const adLoad=()=>`<div class="c"><p class="sm" style="margin:6px 0">${AD.fail?'讀取失敗，請點上方「重新整理」':'載入中…'}</p></div>`;
 function adminView(){if(!isAdm())return '<div class="c"><p class="sm">僅管理員可使用</p></div>';adEnsure();return adNav()+({dash:adDash,people:adPeople,person:adPerson,ann:adAnn,task:adTask}[AD.v]||adDash)()}
@@ -321,13 +321,15 @@ function adEnsure(){if(AD.busy)return;
  api({action:need,target:AD.pid}).then(j=>{AD.busy=false;
   if(j&&j.ok){AD.fail='';if(need=='admin_overview')AD.data=j;else if(need=='admin_person'){AD.person=j;if(!AD.month||!(j.months||[]).includes(AD.month))AD.month=(j.months||[]).includes(curM())?curM():(j.months||[])[0]}else if(need=='admin_ann_get')AD.ann=j;else AD.task=j}
   else AD.fail=need;if(tab=='admin'&&!busyEl())render()}).catch(()=>{AD.busy=false;AD.fail=need;if(tab=='admin')render()})}
-function adDash(){const d=AD.data;if(!d)return adLoad();
- const pct=p=>p.declared>0?Math.min(100,p.completed/p.declared*100):0,list=d.people.filter(p=>AD.filter=='全部'||p.group==AD.filter).sort((a,b)=>(b.declared-b.completed)-(a.declared-a.completed));
- const ok=d.people.filter(p=>p.declared>0&&p.completed>=p.declared).length;
+function adDash(){const d=AD.data;if(!d)return adLoad();const mo=AD.scope=='month';
+ const dec=p=>mo?p.declaredMonth||0:p.declared,com=p=>mo?p.thisMonth||0:p.completed,pct=p=>dec(p)>0?Math.min(100,com(p)/dec(p)*100):0,
+  list=d.people.filter(p=>AD.filter=='全部'||p.group==AD.filter).sort((a,b)=>(dec(b)-com(b))-(dec(a)-com(a)));
+ const ok=d.people.filter(p=>dec(p)>0&&com(p)>=dec(p)).length;
  return `<div class="c" style="text-align:left"><div class="t" style="text-align:center">目前上班中（${d.working.length} 人）</div>${d.working.map(w=>`<div class="li"><span>🟢 ${esc(w.name)} <span class="sm">${esc(w.group)}</span></span><span class="sm">${w.since?hm(w.since)+' 起':''}</span></div>`).join('')||'<p class="sm" style="text-align:center;margin:8px 0">目前沒有人上班</p>'}</div>
- <div class="c" style="text-align:left"><div class="t" style="text-align:center">本學期進度（完成／加保）· 達標 ${ok}／${d.people.length} 人</div>
+ <div class="c" style="text-align:left"><div class="t" style="text-align:center">${mo?'本月':'本學期'}進度（完成／加保）· 達標 ${ok}／${d.people.length} 人</div>
+  <div class="row" style="gap:6px;margin-bottom:6px">${[['month','本月'],['sem','本學期']].map(x=>`<button class="at ${AD.scope==x[0]?'on':''}" onclick="AD.scope='${x[0]}';render()">${x[1]}</button>`).join('')}</div>
   <div class="row" style="gap:6px;margin-bottom:6px">${['全部','櫃檯','期刊','SSS'].map(g=>`<button class="at ${AD.filter==g?'on':''}" onclick="AD.filter='${g}';render()">${g}</button>`).join('')}</div>
-  ${list.map(p=>`<div class="pr" data-act="adp" data-id="${esc(p.id)}"><div class="ar" style="display:flex;justify-content:space-between;gap:8px"><span><b>${esc(p.nick||p.name)}</b> <span class="sm">${esc(p.name)} · ${esc(p.group)}</span></span><span class="sm">${f(p.completed)} / ${f(p.declared)} hr</span></div><div class="bar"><i style="width:${pct(p)}%;background:${p.declared>0&&p.completed>=p.declared?'var(--ok)':'var(--dec)'}"></i></div></div>`).join('')||'<p class="sm" style="text-align:center">沒有資料</p>'}</div>`}
+  ${list.map(p=>`<div class="pr" data-act="adp" data-id="${esc(p.id)}"><div class="ar" style="display:flex;justify-content:space-between;gap:8px"><span><b>${esc(p.nick||p.name)}</b> <span class="sm">${esc(p.name)} · ${esc(p.group)}</span></span><span class="sm">${f(com(p))} / ${f(dec(p))} hr</span></div><div class="bar"><i style="width:${pct(p)}%;background:${dec(p)>0&&com(p)>=dec(p)?'var(--ok)':'var(--dec)'}"></i></div></div>`).join('')||'<p class="sm" style="text-align:center">沒有資料</p>'}</div>`}
 function adOpen(id){AD.v='person';AD.pid=id;AD.person=null;AD.month='';AD.edKey=null;AD.edLog=null;AD.msg='';render()}
 function adPeople(){const d=AD.data;if(!d)return adLoad();
  return `<div class="c" style="text-align:left"><div class="t" style="text-align:center">人員（${d.people.length}）</div>${d.people.map(p=>`<div class="pr" data-act="adp" data-id="${esc(p.id)}"><div style="display:flex;justify-content:space-between;gap:8px"><span><b>${esc(p.name)}</b> <span class="sm">${esc(p.nick?'（'+p.nick+'）':'')}</span></span><span class="sm">${esc(p.group)} · PIN ${p.hasPin?'✓':'—'}</span></div><div class="sm">${esc(p.id)}</div></div>`).join('')}</div>
@@ -426,7 +428,7 @@ function home(){
    h+=`<div class="c"><div class="t">打卡時間紀錄</div>${L.map(l=>`<div class="li"><span>${FD(l.date)}${l.start?` <span class="sm">${rng(l)}</span>`:''}</span><b>${f(l.hours)} hr</b></div>`).join('')||'<p class="sm">今天尚無紀錄</p>'}</div>${linkRow('out')}<p class="sm" style="text-align:center;margin:0">6 秒後自動回到首頁</p><button class="lb" onclick="done=false;render()">回到首頁</button>`}
   else{h+=annCard()+taskCard()}}
  else{h+=confirm?`<div class="c"><div class="t">下班？</div><div class="sm" id="wk2" style="margin:-2px 0 10px"></div><div class="row"><button class="bad" onclick="out()">確定下班</button><button class="gh" onclick="confirm=false;render()">取消</button></div></div>`
-  :`<button class="pri" style="background:var(--s1);color:var(--ok);border-color:var(--ok)" onclick="confirm=true;render()">● 上班中 · ${hm(a.start)} 起<span id="wk" style="display:block;font-size:13px;font-weight:500;color:var(--mu);margin-top:3px"></span></button>`;
+  :`<button class="pri" style="background:var(--s1);color:var(--ok);border-color:var(--ok)" onclick="confirm=true;render()">● 上班中 · ${ld(a.start)!==ld(Date.now())?ld(a.start).slice(5).replace('-','/')+' ':''}${hm(a.start)} 起<span id="wk" style="display:block;font-size:13px;font-weight:500;color:var(--mu);margin-top:3px"></span></button>`;
   h+=linkRow('in');
   h+=(Date.now()-a.start>12*36e5?fgtCard():'')+`<div class="c"><div class="t">待辦事項</div>${TASKS.length?taskRows()+'<hr class="sep">':''}${S.todos.map((t,i)=>`<div class="li"><span style="${t.d?'text-decoration:line-through;opacity:.6':''}" onclick="S.todos[${i}].d=!S.todos[${i}].d;save();render()">${t.d?'☑':'☐'} ${esc(t.t)}</span><button class="x gh" onclick="S.todos.splice(${i},1);save();render()">✕</button></div>`).join('')}
    <div class="row" style="margin-top:8px"><input id="td" placeholder="新增待辦…" style="margin:0;flex:3"><button style="flex:1" onclick="addT()">＋</button></div></div>`+annCard()}
@@ -475,15 +477,17 @@ const mOpts=sel=>'<option value="">分</option>'+[0,30].map(m=>`<option value="$
 const pr=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m&&(+m[2]==0||+m[2]==30)?{h:+m[1],m:+m[2]}:null};
 function timeCalc(){const g=i=>document.getElementById(i).value,a=g('tsh'),b=g('tsm'),c=g('teh'),d=g('tem');
  if(a===''||b===''||c===''||(d===''&&c!='24'))return;let df=(+c*60+(c=='24'?0:+d))-(+a*60+ +b);if(df<=0)df+=1440;document.getElementById('lh').value=f(calc(df*6e4))}
-const fgtCard=()=>`<div class="c" style="text-align:left;border-color:var(--dec)"><div class="t" style="color:var(--dec);text-align:left">⚠️ 已連續打卡超過 12 小時，是否忘記下班？</div><label>實際下班時間</label><div class="row"><select id="fh">${hOpts(24)}</select><select id="fm">${mOpts()}</select></div><button class="pri" style="font-size:16px;padding:13px" onclick="fixOut()">補登下班時間</button><p class="sm" style="margin:8px 0 0">若確實一直在上班，直接按上方「上班中」按鈕下班即可。</p></div>`;
-function fixOut(){const h=document.getElementById('fh').value,m=document.getElementById('fm').value;if(h===''||(m===''&&h!='24'))return alert('請選擇實際下班的「時」與「分」');
- const s=new Date(S.active.start);let e=new Date(s.getFullYear(),s.getMonth(),s.getDate(),+h,h=='24'?0:+m,0,0);if(e.getTime()<=S.active.start)e=new Date(e.getTime()+864e5);
- if(e.getTime()>Date.now())return alert('下班時間不能晚於現在');if(!confirm_('補登下班時間 '+hm(e.getTime())+'，確定嗎？'))return;outAt(e.getTime())}
+const mAll=()=>'<option value="">分</option>'+Array.from({length:60},(_,i)=>`<option value="${i}">${pad(i)}</option>`).join('');
+const fgtCard=()=>{const a=S.active,hrs=Math.floor((Date.now()-a.start)/36e5);return `<div class="c" style="text-align:left;border-color:var(--dec)"><div class="t" style="color:var(--dec);text-align:left">⚠️ 已連續打卡 ${hrs} 小時，是否忘記下班？</div><label>實際下班日期</label><input id="fd" type="date" min="${ld(a.start)}" max="${ld(Date.now())}" value="${ld(a.start)}"><label>實際下班時間</label><div class="row"><select id="fh">${hOpts(23)}</select><select id="fm">${mAll()}</select></div><button class="pri" style="font-size:16px;padding:13px" onclick="fixOut()">補登下班時間</button><p class="sm" style="margin:8px 0 0">若確實一直在上班，直接按上方「上班中」按鈕下班即可。</p></div>`};
+function fixOut(){const g=i=>document.getElementById(i).value,d=g('fd'),h=g('fh'),m=g('fm');if(!d||h===''||m==='')return alert('請選擇實際下班的日期、時與分');
+ const p=d.split('-').map(Number),e=new Date(p[0],p[1]-1,p[2],+h,+m,0,0).getTime();
+ if(e<=S.active.start)return alert('下班時間必須晚於上班時間（'+hm(S.active.start)+'）');if(e>Date.now())return alert('下班時間不能晚於現在');
+ const hrs=calc(e-S.active.start);if(!confirm_('補登下班時間 '+d+' '+pad(+h)+':'+pad(+m)+'\n這筆將記錄 '+f(hrs)+' hr，確定嗎？'))return;outAt(e)}
 const calc=ms=>{const m=Math.max(0,Math.round(ms/6e4)),r=m%60;return Math.floor(m/60)+(r<=15?0:r<=45?.5:1)};
 function outAt(e){if(!guard()||!S.active)return;const s=S.active.start;if(e<=s)e=s+60000;
  S.logs.push({id:'l'+Date.now(),date:ld(s),start:hm(s),end:hm(e),hours:calc(e-s)});S.active=null;confirm=false;done=true;save();render();pushStatus();
  clearTimeout(doneT);doneT=setTimeout(()=>{if(done&&!S.active){done=false;if(tab=='home')render()}},6000)}
-function out(){if(_g)return;openPunch('out');outAt(Date.now())}
+function out(){if(_g)return;const ms=Date.now()-S.active.start;if(ms>12*36e5&&!confirm_('已連續打卡 '+Math.floor(ms/36e5)+' 小時，確定要以「現在」下班嗎？\n如果是忘記下班，請按取消，改用下方的「補登下班時間」。'))return;openPunch('out');outAt(Date.now())}
 function resetLocal(){
  if(!API||!S.user){if(!confirm_('目前未連接雲端，清除後這支手機上的資料會消失且無法復原。確定清除？'))return;
   S={carry:0,declared:{},todos:[],active:null,logs:[],first:S.first,user:S.user,uid:S.uid};persist();confirm=false;done=false;render();return}
@@ -548,5 +552,26 @@ loadCfg();
 if(S.active)pushStatus();
 render();
 syncNow();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+// ===== 自動更新 =====
+const BUILD='20261127-1';
+let _updTry=0;
+function showUpd(){if(document.getElementById('updb'))return;try{const d=document.createElement('div');d.id='updb';d.className='toast';d.style.cssText+=';cursor:pointer;color:var(--ac)';d.textContent='有新版本，點此更新 ↻';d.onclick=()=>location.reload();document.body.appendChild(d)}catch(e){}}
+function applyUpdate(){if(busyEl()){showUpd();return}
+ let n=0;try{n=+sessionStorage.getItem('wh2-upd')||0}catch(e){}
+ if(Date.now()-n<60000){showUpd();return}      // 1 分鐘內才重新載入過但仍是舊版 → 不再自動重載，改顯示提示
+ try{sessionStorage.setItem('wh2-upd',String(Date.now()))}catch(e){}
+ toast('發現新版本，更新中…');try{window.__reg&&window.__reg.update()}catch(e){}setTimeout(()=>location.reload(),900)}
+async function checkUpdate(manual){
+ try{if(window.__reg)window.__reg.update().catch(()=>{})}catch(e){}
+ try{const r=await fetch('index.html?_='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text(),m=/const BUILD='([^']+)'/.exec(t);
+  if(m&&m[1]!==BUILD){applyUpdate();return 'new'}if(manual)toast('已是最新版（'+BUILD+'）');return 'same'}
+ catch(e){if(manual)toast('無法檢查更新，請確認網路');return 'err'}}
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(busyEl())showUpd();else{toast('已更新到新版本');setTimeout(()=>location.reload(),700)}});
+ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{window.__reg=reg;checkUpdate()}).catch(()=>{}));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+ window.addEventListener('online',()=>checkUpdate());
+ setInterval(()=>{if(!document.hidden)checkUpdate()},180000)}
+
 </script></body></html>
