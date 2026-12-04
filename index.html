@@ -7,9 +7,9 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="打卡">
+<meta name="apple-mobile-web-app-title" content="圕 • PTMS">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>打卡</title>
+<title>圕 • PTMS</title>
 <style>
 :root{--bg:#0b1020;--s1:rgba(34,46,82,.45);--s2:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);--tx:#e8edff;--mu:#9aa6cc;--ac:#38d5ff;--acs:#7fe3ff1f;--blue:#9fd8ff;--blueT:#0b2a44;--dec:#ffc857;--ok:#4ade9a;--bad:#ff6b7a;--pill:rgba(255,255,255,.14);--snow:255,255,255;--b1:rgba(56,213,255,.30);--b2:rgba(150,110,255,.28);--b3:rgba(56,213,255,.16);--shc:rgba(0,0,0,.5);box-sizing:border-box}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eaf0fb;--s1:rgba(255,255,255,.78);--s2:rgba(255,255,255,.7);--line:rgba(60,80,130,.28);--tx:#16203a;--mu:#46537a;--ac:#0a8fd0;--acs:#0a8fd01a;--blue:#cfe9fb;--blueT:#0b3a5e;--dec:#b27a00;--ok:#0f9d62;--bad:#d1384a;--pill:rgba(10,143,208,.14);--snow:100,140,205;--b1:rgba(10,143,208,.25);--b2:rgba(150,110,255,.18);--b3:rgba(10,143,208,.12);--shc:rgba(50,70,120,.3)}}
@@ -40,14 +40,16 @@ input[type=date]::-webkit-date-and-time-value{text-align:center;margin:0 auto}
 label{font-size:13px;color:var(--mu);display:block;text-align:left;margin-bottom:4px}
 .opt{display:flex;flex-direction:column;gap:10px}.opt button{padding:18px}
 nav{display:grid;grid-template-columns:repeat(5,1fr);flex-shrink:0;position:relative;padding:24px 2px 4px!important;height:84px;align-items:end;margin-top:12px!important}
-nav button{position:relative;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;background:transparent;border:0;border-radius:14px;color:var(--mu);font-size:12px;padding:0 0 6px}
-nav svg{width:24px;height:24px;fill:currentColor}nav button.on{color:var(--ac)}nav button.on svg{filter:drop-shadow(0 0 8px var(--ac))}
+nav button[data-t]{position:relative;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;background:transparent;border:0;border-radius:14px;color:var(--mu);font-size:12px;padding:0 0 6px}
+nav svg{width:24px;height:24px;fill:currentColor}nav button[data-t].on{color:var(--ac)}nav button[data-t].on svg{filter:drop-shadow(0 0 8px var(--ac))}
 nav button[data-t=home]{height:80px;margin-top:-24px}nav button[data-t=home] svg{width:42px;height:42px}
-nav button.dot::before{content:'';position:absolute;top:8px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--bg);z-index:2}
+nav button[data-t].dot::before{content:'';position:absolute;top:8px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--bg);z-index:2}
 #pill{position:absolute;top:24px!important;left:0;height:56px;border-radius:16px;background:var(--pill);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 8px -4px var(--shc);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .45s cubic-bezier(.3,1.4,.4,1),width .3s,opacity .25s;pointer-events:none}
 #navbg,#navsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 #navbg{background:var(--s1);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
 #navsvg{overflow:visible}
+.dk-sb-top,.dk-sb-bot{display:none}
+.dk-col,.dk-2col,.dk-2col-grid,.dk-md,.dk-mo-wrap,.dk-wk7{display:flex;flex-direction:column;gap:14px}
 @keyframes gin{from{opacity:0;transform:translateY(12px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 main.pg>*{animation:gin .45s cubic-bezier(.2,.8,.2,1) both}main.pg>*:nth-child(2){animation-delay:.05s}main.pg>*:nth-child(3){animation-delay:.1s}main.pg>*:nth-child(n+4){animation-delay:.15s}
 @media (prefers-reduced-motion:reduce){main.pg>*{animation:none}#pill{transition:none}main{scroll-behavior:auto}}
@@ -71,7 +73,7 @@ body.login nav{display:none}body.login main{justify-content:center}
 @keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}@keyframes tout{to{opacity:0}}
 a.lnk{color:var(--ac);text-decoration:none}
 .sg{padding:0!important;overflow:hidden;text-align:left}
-.sr{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}.sr+.sr{border-top:1px solid var(--line)}.sr:active{background:var(--acs)}
+.sr{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}.sr+.sr{border-top:1px solid var(--line)}.sr:active,.sr.on{background:var(--acs)}
 .si{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto}
 .st{flex:1;min-width:0}.sv{color:var(--mu);font-size:14px}.sc{color:var(--mu);font-size:20px;line-height:1}
 .av{width:52px;height:52px;border-radius:50%;background:var(--ac);color:#04121f;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -80,6 +82,7 @@ a.lnk{color:var(--ac);text-decoration:none}
 .seg button{flex:1;width:auto;min-width:0;padding:9px 2px;border:0;border-radius:11px;background:transparent;color:var(--mu);font-size:14px;font-weight:600;white-space:nowrap}
 .seg button.on{background:var(--acs);color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}.seg.sm button{padding:6px 2px;font-size:13px;font-weight:500}
 .pr{padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left}.pr:last-child{border-bottom:0}.pr .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pr.sel{background:var(--acs);margin:0 -10px;padding:10px;border-radius:12px;border-bottom-color:transparent}
 .bar{height:8px;border-radius:6px;background:var(--s2);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:6px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.chip{width:auto;flex:0 0 auto;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;background:transparent}.chip.on{background:var(--ac);border-color:var(--ac);color:#04121f}
 .tag{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--mu);margin-left:6px}.tag.on{color:var(--ok);border-color:var(--ok)}.tag.w{color:var(--dec);border-color:var(--dec)}.tag.bad{color:var(--bad);border-color:var(--bad)}
@@ -93,14 +96,58 @@ a.lnk{color:var(--ac);text-decoration:none}
 .mc .dn{font-size:12px;font-weight:600;width:20px;height:20px;line-height:20px;margin:0 auto 2px;border-radius:999px}.mc.td .dn{background:var(--ac);color:#04121f}
 .mk{font-size:10px;line-height:1.4;border-radius:4px;padding:0 2px;margin-top:2px;color:#fff;white-space:nowrap;overflow:hidden;background:var(--c,#888)}.mk.me{box-shadow:0 0 0 1.5px #fff inset;font-weight:700}.mk.x{background:var(--bad)}
 .duty-td{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--s2);font-size:13px;line-height:1.7}
+.att-tbl th,.att-tbl td{text-align:left;padding:10px 8px;font-size:14px}.att-tbl th:last-child,.att-tbl td:last-child{text-align:right}
+@media (min-width:900px){
+  body.login #app{max-width:460px}
+  body:not(.login) #app{max-width:1360px;display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:22px;row-gap:12px;padding:20px 24px 20px 20px!important}
+  body:not(.login) nav{grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;height:100%!important;margin-top:0!important;padding:16px 14px!important;background:var(--s1);border:1px solid var(--line);border-radius:22px;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 24px -10px var(--shc)}
+  body:not(.login) #navbg,body:not(.login) #navsvg,body:not(.login) #pill,body:not(.login) #ptr{display:none!important}
+  body:not(.login) .dk-sb-top{display:flex;flex-direction:column;gap:12px;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--line);order:0}
+  .sb-brand{display:flex;align-items:center;gap:10px;padding:0 4px}.sb-brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 3px 10px -4px var(--shc)}.sb-brand b{display:block;font-size:17px;line-height:1.2}.sb-brand span{display:block;font-size:12px;color:var(--mu)}
+  .sb-user{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}.sb-uinfo{min-width:0;flex:1;text-align:left}.sb-uinfo b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sb-uinfo span{display:block;font-size:12px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body:not(.login) nav button[data-t]{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;height:46px!important;margin-top:0!important;padding:0 14px!important;font-size:15px;border-radius:14px}
+  body:not(.login) nav button[data-t] svg{width:22px!important;height:22px!important;flex-shrink:0}
+  body:not(.login) nav button[data-t]:hover{background:var(--s2);color:var(--tx)}
+  body:not(.login) nav button[data-t].on{background:var(--acs);color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+  body:not(.login) nav button[data-t].dot::before{top:50%;left:auto;right:14px;transform:translateY(-50%)}
+  body:not(.login) nav button[data-t=home]{order:1}
+  body:not(.login) nav button[data-t=sched]{order:2}
+  body:not(.login) nav button[data-t=input],body:not(.login) nav button[data-t=staff]{order:3}
+  body:not(.login) nav button[data-t=stats],body:not(.login) nav button[data-t=ann]{order:4}
+  body:not(.login) nav button[data-t=settings]{order:5}
+  body:not(.login) .dk-sb-bot{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);order:6}
+  .sb-rf{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;font-size:14px;border-radius:12px}.sb-rf svg{width:18px;height:18px;fill:currentColor}.sb-rf:hover{background:var(--s2)}
+  body:not(.login) .hd{grid-column:2;grid-row:1;padding:4px 4px 0}
+  body:not(.login) h1{font-size:16px}
+  body:not(.login) main{grid-column:2;grid-row:2;margin:0;padding:4px 4px 24px;gap:16px}
+  .toast{bottom:28px}
+  .dk-2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .dk-2col-wide{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,1.45fr);gap:16px;align-items:start}
+  .dk-2col-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;align-items:start}
+  .dk-2col-grid .pr{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--s2)}
+  .dk-md{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+  .dk-mo-wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:16px;align-items:start}
+  .dk-sticky{position:sticky;top:0}
+  .dk-narrow{max-width:560px;width:100%}
+  .dk-wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:start}
+  .dk-wk7 .c{padding:11px 9px;min-height:170px}
+  .dk-wk7 .shr{flex-direction:column;gap:4px;padding:7px 0}
+  .dk-wk7 .tm{font-size:11px;padding:2px 6px}
+  .dk-wk7 .nm{font-size:13px;line-height:1.45}
+  .dk-wk7 .x,.dk-wk7 .mini{margin:2px 0 0;align-self:flex-start}
+  .mc{min-height:102px;padding:5px 4px}.mk{font-size:11px;padding:1px 3px}
+  .sch-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .sch-top .chips{justify-content:flex-start;margin:0!important}
+}
 </style></head><body><div id="app">
 <div class="hd"><h1 id="h"></h1></div>
 <div id="ptr"><div class="chip"><svg viewBox="0 0 24 24"><path id="ptrp" d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></svg><span id="ptrt">下拉重新整理</span></div></div>
 <main id="v"></main>
-<nav><span id="navbg"></span><svg id="navsvg"></svg><span id="pill"></span></nav></div>
+<nav><span id="navbg"></span><svg id="navsvg"></svg><span id="pill"></span><div class="dk-sb-top" id="sbtop"></div><div class="dk-sb-bot" id="sbbot"></div></nav></div>
 <script src="config.js"></script>
 <script>
-const K='whu-tracker',SK='whu-sch',CK='whu-cfg',TK='whu-theme',PK='whu-prefs',UK='whu-upd',BUILD='alpha1.0';
+const K='whu-tracker',SK='whu-sch',CK='whu-cfg',TK='whu-theme',PK='whu-prefs',UK='whu-upd',BUILD='alpha1.1';
+const isDesk=()=>window.innerWidth>=900;let _dk=isDesk();
 const ML=m=>m.slice(0,4)+'年'+(+m.slice(5))+'月',FD=d=>d.slice(0,4)+'年'+(+d.slice(5,7))+'月'+(+d.slice(8,10))+'日';
 const pad=n=>String(n).padStart(2,'0'),hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
 const ld=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -134,29 +181,33 @@ let linkNote=null;
 function openPunch(kind){if(!getPref('links'))return;let w=null;try{w=window.open(kind=='in'?URL_IN:URL_OUT,'_blank')}catch(e){}linkNote=w?null:{kind}}
 const linkRow=k=>`<div class="sm" style="text-align:center;margin:-2px 0 0">${linkNote&&linkNote.kind==k?'<span style="color:var(--dec)">瀏覽器擋住了自動開啟，請點：</span>':''}<a class="lnk" href="${k=='in'?URL_IN:URL_OUT}" target="_blank" rel="noopener">${k=='in'?'上班':'下班'}打卡網站 ↗</a></div>`;
 
-// ===== 設定頁（iOS 分組，管理員與工讀生自動分流） =====
-const setRow=(k,ic,bg,t,v)=>`<div class="sr" data-act="set" data-id="${k}"><span class="si" style="background:${bg}">${ic}</span><span class="st">${t}</span>${v?`<span class="sv">${v}</span>`:''}<span class="sc">›</span></div>`;
+// ===== 設定頁（手機單層分組；電腦左選單右內容） =====
+const setRow=(k,ic,bg,t,v,on)=>`<div class="sr${on?' on':''}" data-act="set" data-id="${k}"><span class="si" style="background:${bg}">${ic}</span><span class="st">${t}</span>${v?`<span class="sv">${v}</span>`:''}<span class="sc">›</span></div>`;
 const setBar=t=>`<div class="sbar"><button class="x gh" style="width:auto;padding:8px 14px" onclick="setSec='';anim=true;render()">‹ 設定</button><b>${t}</b><span style="width:64px"></span></div>`;
 function settings(){
- const p=imp,rg=p&&p.logs.length?p.logs.map(l=>l.date).sort():[],u=S.user||{},adm=isAdm();
+ const p=imp,rg=p&&p.logs.length?p.logs.map(l=>l.date).sort():[],u=S.user||{},adm=isAdm(),dk=isDesk();
  const themeName={'':'跟隨系統',dark:'深色',light:'淺色'}[curTheme()]||'跟隨系統',syncVal=!API?'示範模式':S.dirty?'待上傳':'已同步';
- if(!setSec)return `<div class="c sg"><div class="sr" style="padding:14px" data-act="set" data-id="acct"><span class="av">${esc(String(u.nick||u.name||'?').slice(0,1))}</span><span class="st"><b style="font-size:17px">${esc(u.nick||u.name||'')}</b><span class="sm" style="display:block">${esc(u.name||'')}・${esc(u.id||'')}・${esc(u.group||'—')}${adm?'・管理員':''}</span></span><span class="sc">›</span></div></div>
- ${adm?'':`<div class="c sg">${setRow('sync','☁️','#3b82f6','雲端同步',syncVal)}</div>`}
- <div class="c sg">${setRow('theme','🌗','#1f2937','外觀主題',themeName)}${adm?'':setRow('links','🔗','#22c55e','打卡連結',getPref('links')?'自動開啟':'關閉')}${adm?'':setRow('cal','📅','#0ea5e9','加到手機行事曆','訂閱／匯出')}</div>
- ${adm?'':`<div class="c sg">${setRow('backup','💾','#f59e0b','備份與還原','')}</div>`}
- <div class="c sg">${setRow('about','ℹ️','#6b7280','關於','alpha1.0')}</div>`;
- const sec=setSec;
- if(sec=='acct')return setBar('目前身分')+`<div class="c" style="text-align:left"><div class="sm" style="line-height:2">姓名：<b style="color:var(--tx)">${esc(u.name||'')}</b><br>學號：<b style="color:var(--tx)">${esc(u.id||'')}</b><br>暱稱：<b style="color:var(--tx)">${esc(u.nick||'')}</b><br>組別：<b style="color:var(--tx)">${esc(u.group||'—')}</b>${adm?' <b style="color:var(--bad)">管理員</b>':''}</div></div><button class="c" style="text-align:center;color:var(--bad);border-color:var(--bad)" onclick="if(confirm_('登出後需要重新驗證學號與 PIN，確定登出？')){S.user=null;setSec='';persist();render()}">登出</button>`;
- if(sec=='sync')return setBar('雲端同步')+`<div class="c" style="text-align:left"><div class="sm" style="margin-bottom:10px">${syncLine()}</div><button class="gh" onclick="syncNow().then(()=>render())">立即同步</button></div><button class="c" style="text-align:left;color:var(--bad);border-color:var(--bad)" onclick="resetLocal()">清除本機資料並重新從雲端同步<div class="sm" style="margin-top:4px;color:var(--mu)">只清除這支手機的資料，雲端紀錄不會被刪除；資料異常時使用。</div></button>`;
- if(sec=='theme')return setBar('外觀主題')+`<div class="c" style="text-align:left;padding:12px 14px"><b style="font-size:15px">外觀主題</b><div class="row" style="gap:8px;margin-top:8px">${[['','跟隨系統'],['dark','深色'],['light','淺色']].map(x=>`<button class="sb ${curTheme()===x[0]?'ok2':''}" onclick="setTheme('${x[0]}')">${x[1]}</button>`).join('')}</div></div>`;
- if(sec=='links')return setBar('打卡連結')+`<div class="c" style="text-align:left"><b style="font-size:15px">按下上班／下班時，自動開啟外部打卡網站</b><div class="sw" style="margin-top:10px"><button class="sb ${getPref('links')?'ok2':''}" onclick="setPref('links',true)">開啟</button><button class="sb ${getPref('links')?'':'ok2'}" onclick="setPref('links',false)">關閉</button></div><p class="sm" style="margin:10px 0 0;line-height:1.7">按下「上班」自動開啟上班打卡網頁，按下「確定下班」開啟下班打卡網頁；若遭瀏覽器攔截，首頁會提供手動連結。</p></div><div class="c" style="text-align:left"><div class="row" style="gap:8px"><a class="sb" style="text-align:center;text-decoration:none" href="${URL_IN}" target="_blank" rel="noopener">上班打卡網站 ↗</a><a class="sb" style="text-align:center;text-decoration:none" href="${URL_OUT}" target="_blank" rel="noopener">下班打卡網站 ↗</a></div></div>`;
- if(sec=='cal')return setBar('加到手機行事曆')+calCard();
- if(sec=='backup')return setBar('備份與還原')+`<div class="c" style="text-align:left;padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b style="font-size:15px">備份與還原</b><span class="sm">匯出／匯入</span></div>
+ const cur=dk?(setSec||'acct'):setSec;
+ const menu=`<div class="dk-col"><div class="c sg"><div class="sr${dk&&cur=='acct'?' on':''}" style="padding:14px" data-act="set" data-id="acct"><span class="av">${esc(String(u.nick||u.name||'?').slice(0,1))}</span><span class="st"><b style="font-size:17px">${esc(u.nick||u.name||'')}</b><span class="sm" style="display:block">${esc(u.name||'')}・${esc(u.id||'')}・${esc(u.group||'—')}${adm?'・管理員':''}</span></span><span class="sc">›</span></div></div>
+ ${adm?'':`<div class="c sg">${setRow('sync','☁️','#3b82f6','雲端同步',syncVal,dk&&cur=='sync')}</div>`}
+ <div class="c sg">${setRow('theme','🌗','#1f2937','外觀主題',themeName,dk&&cur=='theme')}${adm?'':setRow('links','🔗','#22c55e','打卡連結',getPref('links')?'自動開啟':'關閉',dk&&cur=='links')}${adm?'':setRow('cal','📅','#0ea5e9','加到手機行事曆','訂閱／匯出',dk&&cur=='cal')}</div>
+ ${adm?'':`<div class="c sg">${setRow('backup','💾','#f59e0b','備份與還原','',dk&&cur=='backup')}</div>`}
+ <div class="c sg">${setRow('about','ℹ️','#6b7280','關於','alpha1.1',dk&&cur=='about')}</div></div>`;
+ if(!dk&&!setSec)return menu;
+ const sec=cur,bar=t=>dk?`<div class="sbar" style="padding:0 2px"><b>${t}</b></div>`:setBar(t);
+ let det='';
+ if(sec=='acct')det=bar('目前身分')+`<div class="c" style="text-align:left"><div class="sm" style="line-height:2">姓名：<b style="color:var(--tx)">${esc(u.name||'')}</b><br>學號：<b style="color:var(--tx)">${esc(u.id||'')}</b><br>暱稱：<b style="color:var(--tx)">${esc(u.nick||'')}</b><br>組別：<b style="color:var(--tx)">${esc(u.group||'—')}</b>${adm?' <b style="color:var(--bad)">管理員</b>':''}</div></div><button class="c" style="text-align:center;color:var(--bad);border-color:var(--bad)" onclick="if(confirm_('登出後需要重新驗證學號與 PIN，確定登出？')){S.user=null;setSec='';persist();render()}">登出</button>`;
+ else if(sec=='sync')det=bar('雲端同步')+`<div class="c" style="text-align:left"><div class="sm" style="margin-bottom:10px">${syncLine()}</div><button class="gh" onclick="syncNow().then(()=>render())">立即同步</button></div><button class="c" style="text-align:left;color:var(--bad);border-color:var(--bad)" onclick="resetLocal()">清除本機資料並重新從雲端同步<div class="sm" style="margin-top:4px;color:var(--mu)">只清除這支手機的資料，雲端紀錄不會被刪除；資料異常時使用。</div></button>`;
+ else if(sec=='theme')det=bar('外觀主題')+`<div class="c" style="text-align:left;padding:12px 14px"><b style="font-size:15px">外觀主題</b><div class="row" style="gap:8px;margin-top:8px">${[['','跟隨系統'],['dark','深色'],['light','淺色']].map(x=>`<button class="sb ${curTheme()===x[0]?'ok2':''}" onclick="setTheme('${x[0]}')">${x[1]}</button>`).join('')}</div></div>`;
+ else if(sec=='links')det=bar('打卡連結')+`<div class="c" style="text-align:left"><b style="font-size:15px">按下上班／下班時，自動開啟外部打卡網站</b><div class="sw" style="margin-top:10px"><button class="sb ${getPref('links')?'ok2':''}" onclick="setPref('links',true)">開啟</button><button class="sb ${getPref('links')?'':'ok2'}" onclick="setPref('links',false)">關閉</button></div><p class="sm" style="margin:10px 0 0;line-height:1.7">按下「上班」自動開啟上班打卡網頁，按下「確定下班」開啟下班打卡網頁；若遭瀏覽器攔截，首頁會提供手動連結。</p></div><div class="c" style="text-align:left"><div class="row" style="gap:8px"><a class="sb" style="text-align:center;text-decoration:none" href="${URL_IN}" target="_blank" rel="noopener">上班打卡網站 ↗</a><a class="sb" style="text-align:center;text-decoration:none" href="${URL_OUT}" target="_blank" rel="noopener">下班打卡網站 ↗</a></div></div>`;
+ else if(sec=='cal')det=bar('加到手機行事曆')+calCard();
+ else if(sec=='backup')det=bar('備份與還原')+`<div class="c" style="text-align:left;padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b style="font-size:15px">備份與還原</b><span class="sm">匯出／匯入</span></div>
  <div class="row" style="gap:8px"><button class="sb" onclick="exportJSON()">匯出 .json</button><button class="sb" onclick="exportCSV()">匯出 .csv</button><button class="sb" onclick="document.getElementById('impf').click()">匯入檔案</button></div>
  <input type="file" id="impf" accept=".json,.csv,application/json,text/csv" style="display:none" onchange="readImp(this)">
  ${impMsg?`<p class="sm" style="margin:8px 0 0">${esc(impMsg)}</p>`:''}
  ${p?`<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><div class="sm" style="line-height:1.7">檔案：${esc(p.name)}<br>打卡 <b>${p.logs.length}</b> 筆${p.dropped?`（略過 ${p.dropped} 筆舊學期）`:''}${rg.length?`・${FD(rg[0])} ～ ${FD(rg[rg.length-1])}`:''}<br>加保 <b>${Object.keys(p.declared).length}</b> 個月・上期累計 <b>${f(p.carry)}</b> hr</div><div class="row" style="gap:8px;margin-top:8px"><button class="sb ok2" onclick="applyImp('merge')">合併</button><button class="sb bad2" onclick="applyImp('replace')">覆蓋</button><button class="sb" onclick="imp=null;render()">取消</button></div></div>`:''}</div>`;
- return setBar('關於')+`<div class="c" style="text-align:left"><div class="sm" style="line-height:2.2">首次使用：<b style="color:var(--tx)">${S.first.replace(/-/g,'.')}</b><br>版本：<b style="color:var(--tx)">alpha1.0</b><br>開發者：<b style="color:var(--tx)">PoYu</b></div></div><button class="gh" onclick="checkUpdate(true)">檢查更新</button>`}
+ else det=bar('關於')+`<div class="c" style="text-align:left"><div class="sm" style="line-height:2.2">首次使用：<b style="color:var(--tx)">${S.first.replace(/-/g,'.')}</b><br>版本：<b style="color:var(--tx)">alpha1.1</b><br>開發者：<b style="color:var(--tx)">PoYu</b></div></div><button class="gh" onclick="checkUpdate(true)">檢查更新</button>`;
+ return dk?`<div class="dk-md">${menu}<div class="dk-col">${det}</div></div>`:det}
 
 function dl(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){alert('匯出失敗，請使用手機瀏覽器或已安裝的 App')}}
 const exportJSON=()=>dl('上班時數備份_'+ld(Date.now())+'.json',JSON.stringify({app:'work-hours',v:1,exported:new Date().toISOString(),data:{carry:S.carry,declared:S.declared,logs:S.logs}},null,1),'application/json');
@@ -196,13 +247,13 @@ const NAVS={
  a:[['settings','設定','set'],['ann','公告','ann'],['home','總覽','dash'],['sched','班表','cal'],['staff','人員','ppl']]
 };
 let navRole=null,tk=0;
-function buildNav(){const r=isAdm()?'a':'u';if(!NAVS[r].some(x=>x[0]==tab))tab='home';if(navRole===r)return;navRole=r;const n=document.querySelector('nav');n.querySelectorAll('button').forEach(b=>b.remove());NAVS[r].forEach(x=>n.insertAdjacentHTML('beforeend',`<button data-t="${x[0]}"><svg viewBox="0 0 24 24"><path d="${IC[x[2]]}"/></svg><span>${x[1]}</span></button>`))}
-function navShape(){const n=document.querySelector('nav');if(!n)return;const w=n.offsetWidth,H=84,bh=20,bw=40,r=22,cx=w/2,
+function buildNav(){const r=isAdm()?'a':'u';if(!NAVS[r].some(x=>x[0]==tab))tab='home';if(navRole===r)return;navRole=r;const n=document.querySelector('nav'),bot=document.getElementById('sbbot');n.querySelectorAll('button[data-t]').forEach(b=>b.remove());NAVS[r].forEach(x=>bot.insertAdjacentHTML('beforebegin',`<button data-t="${x[0]}"><svg viewBox="0 0 24 24"><path d="${IC[x[2]]}"/></svg><span>${x[1]}</span></button>`))}
+function navShape(){if(isDesk())return;const n=document.querySelector('nav');if(!n)return;const w=n.offsetWidth,H=84,bh=20,bw=40,r=22,cx=w/2,
  d=`M${r},${bh}L${cx-bw-14},${bh}C${cx-bw+6},${bh} ${cx-bw+6},0 ${cx},0C${cx+bw-6},0 ${cx+bw-6},${bh} ${cx+bw+14},${bh}L${w-r},${bh}A${r},${r} 0 0 1 ${w},${bh+r}L${w},${H-r}A${r},${r} 0 0 1 ${w-r},${H}L${r},${H}A${r},${r} 0 0 1 0,${H-r}L0,${bh+r}A${r},${r} 0 0 1 ${r},${bh}Z`;
  document.getElementById('navbg').style.clipPath=`path('${d}')`;
  document.getElementById('navsvg').innerHTML=`<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs><path d="${d}" fill="none" style="stroke:var(--line)" stroke-width="1"/><path d="${d}" fill="none" stroke="url(#ng)" stroke-width="1.2"/>`}
-function pillMove(){navShape();const b=document.querySelector('nav button.on'),p=document.getElementById('pill');if(!b||!p)return;if(b.dataset.t=='home'){p.style.opacity=0;return}p.style.opacity=1;p.style.width=b.offsetWidth+'px';p.style.transform='translateX('+b.offsetLeft+'px)'}
-window.addEventListener('resize',pillMove);
+function pillMove(){if(isDesk())return;navShape();const b=document.querySelector('nav button[data-t].on'),p=document.getElementById('pill');if(!b||!p)return;if(b.dataset.t=='home'){p.style.opacity=0;return}p.style.opacity=1;p.style.width=b.offsetWidth+'px';p.style.transform='translateX('+b.offsetLeft+'px)'}
+window.addEventListener('resize',()=>{const d=isDesk();if(d!==_dk){_dk=d;if(!busyEl())render()}else pillMove()});
 function fx(pg){const v=document.getElementById('v');if(v&&pg){v.style.scrollBehavior='auto';v.scrollTop=0;v.style.scrollBehavior=''}}
 document.getElementById('v')?.addEventListener?.('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;const v=document.getElementById('v');if(v)window.__sy=v.scrollTop})}},{passive:true});
 
@@ -326,7 +377,7 @@ setInterval(()=>{if(!document.hidden&&!isAdm()&&S.active&&API&&S.user&&Date.now(
 // ===== 專業管理員介面（SSS 專用，無打卡機制） =====
 const AD0=()=>({scope:'month',at:'ann',data:null,pid:null,person:null,ann:null,task:null,filter:'全部',q:'',month:'',busy:false,fail:'',msg:'',edKey:null,edLog:null,annRow:0,cur:[],saving:false,dutyOpen:{}});
 let AD=AD0();
-const adLoad=()=>`<div class="c"><p class="sm" style="margin:6px 0">${AD.fail?'⚠️ 讀取失敗，請下拉頁面重新整理':'載入中…'}</p></div>`;
+const adLoad=()=>`<div class="c"><p class="sm" style="margin:6px 0">${AD.fail?'⚠️ 讀取失敗，請重新整理':'載入中…'}</p></div>`;
 async function admLoad(t){t=t||tab;if(!isAdm()||AD.busy)return;AD.busy=true;AD.fail='';
  try{
   if(t=='home'||t=='staff'){const [o,rq]=await Promise.all([api({action:'admin_overview'}),api({action:'req_list'})]);if(o&&o.ok)AD.data=o;else throw 0;if(rq&&rq.ok){REQ.items=rq.items;REQ.todo=rq.todo}}
@@ -341,43 +392,50 @@ async function adWrite(body,okMsg,after){if(AD.saving)return;AD.saving=true;
  catch(e){alert('無法連線，請稍後再試')}
  AD.saving=false;render()}
 
-function admHome(){const d=AD.data;if(!d)return adLoad();const mo=AD.scope=='month';
+function admHome(){const d=AD.data;if(!d)return adLoad();const mo=AD.scope=='month',dk=isDesk();
  const staff=d.people.filter(p=>!p.admin),dec=p=>mo?p.declaredMonth||0:p.declared,com=p=>mo?p.thisMonth||0:p.completed,pct=p=>dec(p)>0?Math.min(100,com(p)/dec(p)*100):0;
  const list=d.people.filter(p=>(AD.filter=='全部'?!p.admin:p.group==AD.filter)).sort((a,b)=>(dec(b)-com(b))-(dec(a)-com(a)));
  const ok=staff.filter(p=>dec(p)>0&&com(p)>=dec(p)).length;
- const dutyHTML=d.working.map(w=>{const ms=Date.now()-(+w.since||Date.now()),tds=Array.isArray(w.todos)?w.todos:[],dn=tds.filter(x=>x.d).length,op=!!AD.dutyOpen[w.id];
+ const dutyHTML=d.working.map(w=>{const ms=Date.now()-(+w.since||Date.now()),tds=Array.isArray(w.todos)?w.todos:[],dn=tds.filter(x=>x.d).length,op=AD.dutyOpen[w.id]===undefined?dk:!!AD.dutyOpen[w.id];
   return `<div class="an${tds.length?' hn':''}"${tds.length?` data-act="dtog" data-id="${esc(w.id)}"`:''}><div class="ar"><span>🟢 <b>${esc(w.name)}</b> <span class="tag">${esc(w.group||'—')}</span>${ms>12*36e5?'<span class="tag w">超時12hr</span>':''}</span><span class="sm" style="text-align:right">${hm(w.since)} 起 · ${hrmin(ms)}${tds.length?`<br>待辦 ${dn}/${tds.length} ${op?'▾':'▸'}`:''}</span></div>${op&&tds.length?`<div class="duty-td">${tds.map(x=>`<div style="${x.d?'text-decoration:line-through;opacity:.6':''}">${x.d?'☑':'☐'} ${esc(x.t)}</div>`).join('')}</div>`:''}</div>`}).join('')||'<p class="sm" style="text-align:center;margin:8px 0">目前沒有員工在上班</p>';
- return reqNotifCard()+`<div class="c"><div class="row" style="gap:0;text-align:center"><div style="flex:1"><div class="big" style="font-size:28px">${staff.length}</div><div class="sm">工讀生人數</div></div><div style="flex:1"><div class="big ok" style="font-size:28px">${d.working.length}</div><div class="sm">目前上班中</div></div><div style="flex:1"><div class="big ac" style="font-size:28px">${ok}/${staff.length}</div><div class="sm">${mo?'本月':'學期'}達標</div></div></div></div>
- <div class="c" style="text-align:left"><div class="t" style="text-align:center">即時值班監控（點擊可看待辦進度）</div>${dutyHTML}</div>
- <div class="c" style="text-align:left"><div class="t" style="text-align:center">${mo?'本月':'本學期'}時數進度（完成／加保）</div>
+ const top=reqNotifCard()+`<div class="c"><div class="row" style="gap:0;text-align:center"><div style="flex:1"><div class="big" style="font-size:28px">${staff.length}</div><div class="sm">工讀生人數</div></div><div style="flex:1"><div class="big ok" style="font-size:28px">${d.working.length}</div><div class="sm">目前上班中</div></div><div style="flex:1"><div class="big ac" style="font-size:28px">${ok}/${staff.length}</div><div class="sm">${mo?'本月':'學期'}達標</div></div></div></div>`;
+ const dutyCard=`<div class="c" style="text-align:left"><div class="t" style="text-align:center">即時值班監控（點擊可折疊／展開待辦）</div>${dutyHTML}</div>`;
+ const progItems=list.map(p=>{const on=d.working.some(w=>w.id===p.id);return `<div class="pr" data-act="adp" data-id="${esc(p.id)}"><div class="h"><span><b>${esc(p.name)}</b>${p.nick?` <span class="sm">(${esc(p.nick)})</span>`:''}<span class="tag">${esc(p.group)}</span>${on?'<span class="tag on">上班中</span>':''}</span><span class="sm">${f(com(p))} / ${f(dec(p))} hr</span></div><div class="bar"><i style="width:${pct(p)}%;background:${dec(p)>0&&com(p)>=dec(p)?'var(--ok)':'var(--dec)'}"></i></div></div>`}).join('')||'<p class="sm" style="text-align:center">沒有資料</p>';
+ const progCard=`<div class="c" style="text-align:left"><div class="t" style="text-align:center">${mo?'本月':'本學期'}時數進度（完成／加保）</div>
   <div class="seg sm" style="margin-bottom:8px">${[['month','本月'],['sem','本學期']].map(x=>`<button class="${AD.scope==x[0]?'on':''}" onclick="AD.scope='${x[0]}';render()">${x[1]}</button>`).join('')}</div>
-  <div class="seg sm" style="margin-bottom:6px">${['全部','櫃檯','期刊','SSS'].map(g=>`<button class="${AD.filter==g?'on':''}" onclick="AD.filter='${g}';render()">${g}</button>`).join('')}</div>
-  ${list.map(p=>{const on=d.working.some(w=>w.id===p.id);return `<div class="pr" data-act="adp" data-id="${esc(p.id)}"><div class="h"><span><b>${esc(p.name)}</b>${p.nick?` <span class="sm">(${esc(p.nick)})</span>`:''}<span class="tag">${esc(p.group)}</span>${on?'<span class="tag on">上班中</span>':''}</span><span class="sm">${f(com(p))} / ${f(dec(p))} hr</span></div><div class="bar"><i style="width:${pct(p)}%;background:${dec(p)>0&&com(p)>=dec(p)?'var(--ok)':'var(--dec)'}"></i></div></div>`}).join('')||'<p class="sm" style="text-align:center">沒有資料</p>'}</div>`}
+  <div class="seg sm" style="margin-bottom:10px">${['全部','櫃檯','期刊','SSS'].map(g=>`<button class="${AD.filter==g?'on':''}" onclick="AD.filter='${g}';render()">${g}</button>`).join('')}</div>
+  <div class="${dk?'dk-2col-grid':''}">${progItems}</div></div>`;
+ return top+(dk?`<div class="dk-2col-wide"><div class="dk-col">${dutyCard}</div><div class="dk-col">${progCard}</div></div>`:dutyCard+progCard)}
 
-const admStaffList=()=>{const q=AD.q.trim().toLowerCase(),onSet=new Set((AD.data.working||[]).map(w=>w.id));
- return AD.data.people.filter(p=>!q||p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)||(p.nick||'').toLowerCase().includes(q)).map(p=>`<div class="pr" data-act="adp" data-id="${esc(p.id)}"><div class="h"><span><b>${esc(p.name)}</b>${p.nick?` <span class="sm">(${esc(p.nick)})</span>`:''}<span class="tag">${esc(p.group)}</span>${onSet.has(p.id)?'<span class="tag on">上班中</span>':''}${p.hasPin?'':'<span class="tag">未設PIN</span>'}</span><span class="sm">${esc(p.id)}</span></div></div>`).join('')||'<p class="sm" style="text-align:center">沒有符合的人員</p>'};
-function admStaff(){if(AD.pid)return admPerson();if(!AD.data)return adLoad();
- return `<div class="c" style="text-align:left"><input id="aq" placeholder="搜尋姓名、暱稱或學號" value="${esc(AD.q)}" oninput="AD.q=this.value;const e=document.getElementById('adl');if(e)e.innerHTML=admStaffList()" style="margin-bottom:6px"><div id="adl">${admStaffList()}</div></div>
- <details class="c" style="text-align:left"><summary class="sm" style="cursor:pointer">＋ 新增人員</summary><div style="margin-top:12px"><label>學號</label><input id="adnid" autocapitalize="characters" autocomplete="off"><label>姓名</label><input id="adnnm"><label>組別</label><select id="adng"><option>櫃檯</option><option>期刊</option><option>SSS</option></select><button class="pri" style="font-size:16px;padding:13px" onclick="adAddPerson()">新增人員</button><p class="sm" style="margin:8px 0 0">新人首次登入時會自行設定暱稱與 4 位數 PIN。</p></div></details>`}
+const admStaffList=()=>{const q=AD.q.trim().toLowerCase(),onSet=new Set((AD.data.working||[]).map(w=>w.id)),dk=isDesk();
+ return AD.data.people.filter(p=>!q||p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)||(p.nick||'').toLowerCase().includes(q)).map(p=>`<div class="pr${dk&&AD.pid===p.id?' sel':''}" data-act="adp" data-id="${esc(p.id)}"><div class="h"><span><b>${esc(p.name)}</b>${p.nick?` <span class="sm">(${esc(p.nick)})</span>`:''}<span class="tag">${esc(p.group)}</span>${onSet.has(p.id)?'<span class="tag on">上班中</span>':''}${p.hasPin?'':'<span class="tag">未設PIN</span>'}</span><span class="sm">${esc(p.id)}</span></div></div>`).join('')||'<p class="sm" style="text-align:center">沒有符合的人員</p>'};
+function admStaff(){const dk=isDesk();if(!dk&&AD.pid)return admPerson(false);if(!AD.data)return adLoad();
+ const left=`<div class="dk-col"><div class="c" style="text-align:left"><input id="aq" placeholder="搜尋姓名、暱稱或學號" value="${esc(AD.q)}" oninput="AD.q=this.value;const e=document.getElementById('adl');if(e)e.innerHTML=admStaffList()" style="margin-bottom:6px"><div id="adl">${admStaffList()}</div></div>
+ <details class="c" style="text-align:left"><summary class="sm" style="cursor:pointer">＋ 新增人員</summary><div style="margin-top:12px"><label>學號</label><input id="adnid" autocapitalize="characters" autocomplete="off"><label>姓名</label><input id="adnnm"><label>組別</label><select id="adng"><option>櫃檯</option><option>期刊</option><option>SSS</option></select><button class="pri" style="font-size:16px;padding:13px" onclick="adAddPerson()">新增人員</button><p class="sm" style="margin:8px 0 0">新人首次登入時會自行設定暱稱與 4 位數 PIN。</p></div></details></div>`;
+ if(!dk)return left;
+ const right=AD.pid?admPerson(true):`<div class="c" style="padding:56px 20px"><div class="t">人員詳細資料</div><p class="sm" style="margin:0">請從左側名單點選人員，即可在此檢視與編輯組別、PIN、加保時數與打卡紀錄。</p></div>`;
+ return `<div class="dk-md">${left}<div class="dk-col">${right}</div></div>`}
 
-function admPerson(){const back=`<button class="gh" style="margin-bottom:10px" onclick="AD.pid=null;AD.person=null;AD.edKey=null;AD.edLog=null;render()">← 返回人員名單</button>`;
+function admPerson(embed){const back=embed?'':`<button class="gh" style="margin-bottom:10px" onclick="AD.pid=null;AD.person=null;AD.edKey=null;AD.edLog=null;render()">← 返回人員名單</button>`;
  const d=AD.person;if(!d||d.person.id!==AD.pid)return back+adLoad();
  const p=d.person,m=AD.month,logs=d.logs.filter(l=>l.date.startsWith(m)).sort((a,b)=>a.date<b.date?-1:1);AD.cur=logs;
  const sum=logs.reduce((a,l)=>a+l.hours,0),e=AD.edLog,dd=e?e.date:(m==curM()?ld(Date.now()):m+'-01'),S0=e&&pr(e.start),E0=e&&pr(e.end);
- return back+`<div class="c" style="text-align:left"><div class="h"><b style="font-size:19px">${esc(p.name)}</b><span class="sm">${esc(p.id)}</span></div>
+ const profCard=`<div class="c" style="text-align:left"><div class="h"><b style="font-size:19px">${esc(p.name)}</b><span class="sm">${esc(p.id)}</span></div>
  <div class="sm" style="margin:4px 0 10px">暱稱：${esc(p.nick||'未設定')} · PIN：${p.hasPin?'已設定（加密）':'未設定'}</div>
  <label>組別</label><div class="row" style="gap:8px"><select id="adg" style="margin:0">${['櫃檯','期刊','SSS'].map(g=>`<option${g==p.group?' selected':''}>${g}</option>`).join('')}</select><button class="lb" onclick="adSaveGroup()">儲存組別</button></div>
- <div class="row" style="gap:8px;margin-top:10px"><button class="gh" onclick="adResetPin()">重設 PIN</button><button class="gh" style="color:var(--bad);border-color:var(--bad)" onclick="adDelPerson()">移除人員</button></div></div>
- <div class="c" style="text-align:left"><b>上期累計 (hr)</b><div class="row" style="margin-top:8px"><input id="adc" type="text" inputmode="decimal" oninput="numOnly(this)" value="${d.carry}" style="margin:0"><button class="lb" onclick="adSaveCarry()">儲存</button></div></div>
- <div class="c" style="text-align:left"><b>月份時數與打卡紀錄</b><select id="adm" onchange="AD.month=this.value;AD.edKey=null;AD.edLog=null;render()" style="margin:8px 0">${d.months.map(x=>`<option value="${x}"${x==m?' selected':''}>${ML(x)}</option>`).join('')}</select>
+ <div class="row" style="gap:8px;margin-top:10px"><button class="gh" onclick="adResetPin()">重設 PIN</button><button class="gh" style="color:var(--bad);border-color:var(--bad)" onclick="adDelPerson()">移除人員</button></div></div>`;
+ const carryCard=`<div class="c" style="text-align:left"><b>上期累計 (hr)</b><div class="row" style="margin-top:8px"><input id="adc" type="text" inputmode="decimal" oninput="numOnly(this)" value="${d.carry}" style="margin:0"><button class="lb" onclick="adSaveCarry()">儲存</button></div><p class="sm" style="margin:8px 0 0">計入本學期總加保時數。</p></div>`;
+ const logList=`<div style="text-align:left"><b>月份時數與打卡紀錄</b><select id="adm" onchange="AD.month=this.value;AD.edKey=null;AD.edLog=null;render()" style="margin:8px 0">${d.months.map(x=>`<option value="${x}"${x==m?' selected':''}>${ML(x)}</option>`).join('')}</select>
   <label>${ML(m)}加保時數 (hr)</label><div class="row"><input id="adh" type="text" inputmode="decimal" oninput="numOnly(this)" value="${d.declared[m]!==undefined?d.declared[m]:''}" style="margin:0"><button class="lb" onclick="adSaveDec()">儲存</button></div>
   <div class="sm" style="margin:10px 0 4px">本月完成 <b>${f(sum)}</b> hr · ${logs.length} 筆</div>
-  ${logs.map((l,i)=>`<div class="li"><span>${FD(l.date)}${l.start?` <span class="sm">${rng(l)}</span>`:''}</span><span><b>${f(l.hours)} hr</b><button class="x gh" data-act="adle" data-id="${i}">✎</button><button class="x gh" data-act="adld" data-id="${i}">✕</button></span></div>`).join('')||'<p class="sm">這個月沒有紀錄</p>'}
-  <hr class="sep"><div class="t">${e?'修改打卡紀錄':'新增打卡紀錄'}</div><label>日期</label><input id="adld" type="date" value="${dd}">
+  ${logs.map((l,i)=>`<div class="li"><span>${FD(l.date)}${l.start?` <span class="sm">${rng(l)}</span>`:''}</span><span><b>${f(l.hours)} hr</b><button class="x gh" data-act="adle" data-id="${i}">✎</button><button class="x gh" data-act="adld" data-id="${i}">✕</button></span></div>`).join('')||'<p class="sm">這個月沒有紀錄</p>'}</div>`;
+ const logForm=`<div style="text-align:left"><div class="t" style="text-align:${embed?'left':'center'}">${e?'修改打卡紀錄':'新增打卡紀錄'}</div><label>日期</label><input id="adld" type="date" value="${dd}">
   <label>上班時間（選填）</label><div class="row"><select id="ash" onchange="adTimeCalc()">${hOpts(23,S0&&S0.h)}</select><select id="asm" onchange="adTimeCalc()">${mOpts(S0&&S0.m)}</select></div>
   <label>下班時間（選填）</label><div class="row"><select id="aeh" onchange="adTimeCalc()">${hOpts(24,E0&&E0.h)}</select><select id="aem" onchange="adTimeCalc()">${mOpts(E0&&E0.m)}</select></div>
   <label>時數 (hr)</label><input id="adlh" type="text" inputmode="decimal" oninput="numOnly(this)" value="${e?e.hours:''}">
-  <div class="row">${e?'<button class="gh" onclick="AD.edKey=null;AD.edLog=null;render()">取消</button>':''}<button class="pri" style="font-size:16px;padding:13px" onclick="adSaveLog()">${e?'儲存修改':'新增'}</button></div></div>`}
+  <div class="row">${e?'<button class="gh" onclick="AD.edKey=null;AD.edLog=null;render()">取消</button>':''}<button class="pri" style="font-size:16px;padding:13px" onclick="adSaveLog()">${e?'儲存修改':'新增'}</button></div></div>`;
+ if(embed)return `<div class="dk-2col">${profCard}${carryCard}</div><div class="dk-2col"><div class="c">${logList}</div><div class="c">${logForm}</div></div>`;
+ return back+profCard+carryCard+`<div class="c">${logList}<hr class="sep">${logForm}</div>`}
 function adTimeCalc(){const g=i=>document.getElementById(i).value,a=g('ash'),b=g('asm'),c=g('aeh'),d=g('aem');if(a===''||b===''||c===''||(d===''&&c!='24'))return;let df=(+c*60+(c=='24'?0:+d))-(+a*60+ +b);if(df<=0)df+=1440;document.getElementById('adlh').value=f(calc(df*6e4))}
 function adOpen(id){AD.pid=id;AD.person=null;AD.month='';AD.edKey=null;AD.edLog=null;if(tab!='staff')go('staff');else{render();admLoad('staff')}}
 function adSaveCarry(){const n=parseFloat(document.getElementById('adc').value);if(isNaN(n))return alert('請輸入數字');adWrite({action:'admin_push',target:AD.pid,carry:n},'已儲存上期累計',()=>{AD.person=null;AD.data=null})}
@@ -395,9 +453,10 @@ const adResetPin=()=>{if(confirm_('重設 PIN 後對方所有裝置會立即登�
 const adDelPerson=()=>{if(confirm_('確定移除「'+AD.person.person.name+'」？對方將無法登入（既有打卡紀錄會保留）。'))adWrite({action:'admin_person_del',target:AD.pid},'已移除人員',()=>{AD.pid=null;AD.person=null;AD.data=null})};
 function adAddPerson(){const id=document.getElementById('adnid').value.trim(),nm=document.getElementById('adnnm').value.trim(),g=document.getElementById('adng').value;if(!id||!nm)return alert('請填學號與姓名');adWrite({action:'admin_person_add',id,name:nm,group:g},'已新增人員',()=>{AD.data=null})}
 
-function admAnnTab(){const seg=`<div class="seg">${[['ann','📢 公告管理'],['task','📌 指派任務']].map(x=>`<button class="${AD.at==x[0]?'on':''}" onclick="AD.at='${x[0]}';render()">${x[1]}</button>`).join('')}</div>`;return seg+(AD.at=='task'?adTask():adAnn())}
+function admAnnTab(){if(isDesk())return `<div class="dk-2col"><div class="dk-col">${adAnn()}</div><div class="dk-col">${adTask()}</div></div>`;
+ const seg=`<div class="seg">${[['ann','📢 公告管理'],['task','📌 指派任務']].map(x=>`<button class="${AD.at==x[0]?'on':''}" onclick="AD.at='${x[0]}';render()">${x[1]}</button>`).join('')}</div>`;return seg+(AD.at=='task'?adTask():adAnn())}
 function adAnn(){const d=AD.ann;if(!d)return adLoad();const e=AD.annRow?d.items.find(x=>x.row==AD.annRow):null;
- return `<div class="c" style="text-align:left"><div class="t" style="text-align:center">公告列表（${d.items.length}／30）</div>${d.items.map(x=>`<div class="an"><div class="ar"><span>${x.type=='置頂'?'📌 ':''}${esc(x.text)}${x.on?'':' <span class="tag">停用</span>'}</span><span style="flex-shrink:0"><button class="x gh" data-act="aae" data-id="${x.row}">✎</button><button class="x gh" data-act="aad" data-id="${x.row}">✕</button></span></div>${x.note?`<div class="sm">備註：${esc(x.note)}</div>`:''}<div class="sm">${esc(x.status||'')}${x.start||x.end?' · '+(x.start||'即日')+' ～ '+(x.end||'不限'):''}</div></div>`).join('')||'<p class="sm" style="text-align:center">目前沒有公告</p>'}</div>
+ return `<div class="c" style="text-align:left"><div class="t" style="text-align:center">📢 公告列表（${d.items.length}／30）</div>${d.items.map(x=>`<div class="an"><div class="ar"><span>${x.type=='置頂'?'📌 ':''}${esc(x.text)}${x.on?'':' <span class="tag">停用</span>'}</span><span style="flex-shrink:0"><button class="x gh" data-act="aae" data-id="${x.row}">✎</button><button class="x gh" data-act="aad" data-id="${x.row}">✕</button></span></div>${x.note?`<div class="sm">備註：${esc(x.note)}</div>`:''}<div class="sm">${esc(x.status||'')}${x.start||x.end?' · '+(x.start||'即日')+' ～ '+(x.end||'不限'):''}</div></div>`).join('')||'<p class="sm" style="text-align:center">目前沒有公告</p>'}</div>
  <div class="c" style="text-align:left"><b>${e?'修改公告':'新增公告'}</b><label style="margin-top:8px">類型</label><select id="aat"><option${!e||e.type!='置頂'?' selected':''}>一般</option><option${e&&e.type=='置頂'?' selected':''}>置頂</option></select>
   <label>內容（可挑常用公告或直接輸入）</label><input id="aax" list="aacm" value="${e?esc(e.text):''}"><datalist id="aacm">${(d.common||[]).map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
   <label>備註（選填，點公告展開）</label><input id="aan" value="${e?esc(e.note):''}"><div class="row"><div><label>開始日期</label><input id="aast" type="date" value="${e?e.start:''}"></div><div><label>結束日期</label><input id="aaen" type="date" value="${e?e.end:''}"></div></div>
@@ -406,7 +465,7 @@ function adSaveAnn(){const g=i=>document.getElementById(i).value;if(!g('aax').tr
  adWrite({action:'admin_ann_save',row:AD.annRow||0,type:g('aat'),text:g('aax').trim(),note:g('aan').trim(),start:g('aast'),end:g('aaen'),on:g('aao')=='1'},AD.annRow?'已修改公告':'已發送公告',()=>{AD.ann=null;AD.annRow=0})}
 const adAd=row=>{if(confirm_('確定刪除這則公告？'))adWrite({action:'admin_ann_del',row:+row},'已刪除公告',()=>{AD.ann=null;AD.annRow=0})};
 function adTask(){const d=AD.task;if(!d)return adLoad();
- return `<div class="c" style="text-align:left"><div class="t" style="text-align:center">已指派任務（${d.items.length}）</div>${d.items.map(x=>`<div class="an"><div class="ar"><span><b>${esc(x.name)}</b>：${esc(x.task)}${x.on?'':' <span class="tag">停用</span>'}</span><span style="white-space:nowrap"><button class="mini gh" data-act="att" data-id="${x.row}" data-on="${x.on?1:0}">${x.on?'停用':'啟用'}</button><button class="x gh" data-act="atd" data-id="${x.row}">✕</button></span></div><div class="sm">${esc(x.status||'')}${x.end?' · 到期 '+x.end:' · 不限期'}</div></div>`).join('')||'<p class="sm" style="text-align:center">目前沒有指派任務</p>'}</div>
+ return `<div class="c" style="text-align:left"><div class="t" style="text-align:center">📌 已指派任務（${d.items.length}）</div>${d.items.map(x=>`<div class="an"><div class="ar"><span><b>${esc(x.name)}</b>：${esc(x.task)}${x.on?'':' <span class="tag">停用</span>'}</span><span style="white-space:nowrap"><button class="mini gh" data-act="att" data-id="${x.row}" data-on="${x.on?1:0}">${x.on?'停用':'啟用'}</button><button class="x gh" data-act="atd" data-id="${x.row}">✕</button></span></div><div class="sm">${esc(x.status||'')}${x.end?' · 到期 '+x.end:' · 不限期'}</div></div>`).join('')||'<p class="sm" style="text-align:center">目前沒有指派任務</p>'}</div>
  <div class="c" style="text-align:left"><b>指派新任務</b><label style="margin-top:8px">指派給</label><select id="atp">${d.people.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}（${esc(p.group)}）</option>`).join('')}</select><label>任務內容</label><input id="att"><label>到期日（選填）</label><input id="ate" type="date"><button class="pri" style="font-size:16px;padding:13px" onclick="adSaveTask()">指派任務</button></div>`}
 function adSaveTask(){const id=document.getElementById('atp').value,t=document.getElementById('att').value.trim();if(!id||!t)return alert('請選人員並輸入任務內容');adWrite({action:'admin_task_save',id,task:t,end:document.getElementById('ate').value,on:true},'已指派任務',()=>{AD.task=null})}
 const adTd=row=>{if(confirm_('確定刪除這則指派任務？'))adWrite({action:'admin_task_del',row:+row},'已刪除任務',()=>{AD.task=null})};
@@ -416,15 +475,15 @@ const RF_PATH='M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8
 let rfBusy=false;const PTR_TH=54;
 function toast(m){try{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}catch(e){}}
 function ptrSet(cls,txt,path){const p=document.getElementById('ptr'),t=document.getElementById('ptrt'),a=document.getElementById('ptrp');if(p)p.className=cls;if(t)t.textContent=txt;if(a)a.setAttribute('d',path||ARR_PATH)}
-function ptrMove(px){const v=document.getElementById('v'),p=document.getElementById('ptr');v.style.transition='none';v.style.transform=px?'translateY('+px+'px)':'';if(p)p.style.opacity=String(Math.min(1,px/36));ptrSet(px>=PTR_TH?'ready':'',px>=PTR_TH?'放開即可重新整理':'下拉重新整理')}
-function ptrHold(){const v=document.getElementById('v'),p=document.getElementById('ptr');v.style.transition='transform .2s';v.style.transform='translateY(46px)';if(p)p.style.opacity='1';ptrSet('load','更新中…',RF_PATH)}
-function ptrReset(){const v=document.getElementById('v'),p=document.getElementById('ptr');v.style.transition='transform .25s';v.style.transform='';if(p)p.style.opacity='0';ptrSet('','下拉重新整理')}
-async function refreshAll(){if(rfBusy)return;rfBusy=true;ptrHold();
+function ptrMove(px){if(isDesk())return;const v=document.getElementById('v'),p=document.getElementById('ptr');v.style.transition='none';v.style.transform=px?'translateY('+px+'px)':'';if(p)p.style.opacity=String(Math.min(1,px/36));ptrSet(px>=PTR_TH?'ready':'',px>=PTR_TH?'放開即可重新整理':'下拉重新整理')}
+function ptrHold(){if(isDesk())return;const v=document.getElementById('v'),p=document.getElementById('ptr');v.style.transition='transform .2s';v.style.transform='translateY(46px)';if(p)p.style.opacity='1';ptrSet('load','更新中…',RF_PATH)}
+function ptrReset(){if(isDesk())return;const v=document.getElementById('v'),p=document.getElementById('ptr');v.style.transition='transform .25s';v.style.transform='';if(p)p.style.opacity='0';ptrSet('','下拉重新整理')}
+async function refreshAll(){if(rfBusy)return;rfBusy=true;ptrHold();document.querySelectorAll('.sb-rf span').forEach(e=>e.textContent='更新中…');
  try{if(S.user){if(isAdm()){await Promise.allSettled([admLoad(tab),schLoad(true)])}else{await Promise.allSettled([syncNow(),loadCfg(),schLoad(true)])}}
   await new Promise(r=>setTimeout(r,300))}catch(e){}
  rfBusy=false;ptrReset();if(!busyEl())render();toast(S.user&&!isAdm()&&S.dirty?'已更新（尚有資料待上傳）':'已更新')}
 (function(){const v=document.getElementById('v');if(!v)return;let y0=0,dy=0,on=false;
- v.addEventListener('touchstart',e=>{if(!S.user||rfBusy||v.scrollTop>0||!e.touches||e.touches.length!=1){on=false;return}y0=e.touches[0].clientY;dy=0;on=true;const p=document.getElementById('ptr'),a=document.getElementById('app');if(p&&a)p.style.top=(v.getBoundingClientRect().top-a.getBoundingClientRect().top+6)+'px'},{passive:true});
+ v.addEventListener('touchstart',e=>{if(isDesk()||!S.user||rfBusy||v.scrollTop>0||!e.touches||e.touches.length!=1){on=false;return}y0=e.touches[0].clientY;dy=0;on=true;const p=document.getElementById('ptr'),a=document.getElementById('app');if(p&&a)p.style.top=(v.getBoundingClientRect().top-a.getBoundingClientRect().top+6)+'px'},{passive:true});
  v.addEventListener('touchmove',e=>{if(!on)return;const d=e.touches[0].clientY-y0;if(d<=0){if(dy>0){dy=0;ptrMove(0)}return}if(v.scrollTop>0){on=false;dy=0;ptrMove(0);return}if(e.cancelable)e.preventDefault();dy=Math.min(96,d*0.6);ptrMove(dy)},{passive:false});
  const end=()=>{if(!on)return;on=false;const g=dy>=PTR_TH;dy=0;if(g)refreshAll();else ptrReset()};
  v.addEventListener('touchend',end,{passive:true});v.addEventListener('touchcancel',end,{passive:true})})();
@@ -434,9 +493,12 @@ function go(t){setSec='';tab=t;mode=null;editId=null;edKeep=null;edDraft=null;an
 function render(){
  if(loginGate())return;
  buildNav();
- document.querySelectorAll('nav button').forEach(b=>{b.className=(b.dataset.t==tab?'on':'')+(b.dataset.t=='sched'&&REQ.todo>0?' dot':'');b.onclick=()=>{if(b.dataset.t=='staff'){AD.pid=null;AD.person=null}go(b.dataset.t)}});
- const adm=isAdm(),T0=(adm?{home:'Overview',staff:'Staff',ann:'Announcements',sched:'Schedule',settings:'Settings'}:{home:'Work Hours',input:'Manual Input',stats:'Statistics',settings:'Settings',sched:'Schedule'})[tab];
- document.getElementById('h').innerHTML=esc(T0)+(tab=='home'&&S.user?'<span class="nick">'+esc(S.user.nick||S.user.name)+(adm?' · 管理員':'')+'</span>':'');
+ document.querySelectorAll('nav button[data-t]').forEach(b=>{b.className=(b.dataset.t==tab?'on':'')+(b.dataset.t=='sched'&&REQ.todo>0?' dot':'');b.onclick=()=>{if(b.dataset.t=='staff'){AD.pid=null;AD.person=null}go(b.dataset.t)}});
+ const adm=isAdm(),u=S.user||{},T0=(adm?{home:'Overview',staff:'Staff',ann:'Announcements',sched:'Schedule',settings:'Settings'}:{home:'Work Hours',input:'Manual Input',stats:'Statistics',settings:'Settings',sched:'Schedule'})[tab];
+ document.getElementById('h').innerHTML=esc(T0)+(tab=='home'&&S.user?'<span class="nick">'+esc(u.nick||u.name)+(adm?' · 管理員':'')+'</span>':'');
+ const sbt=document.getElementById('sbtop'),sbb=document.getElementById('sbbot');
+ if(sbt)sbt.innerHTML=`<div class="sb-brand"><img src="icon-192.png?v=2" alt=""><div><b>圕 • PTMS</b><span>${adm?'管理員後台':'工讀生系統'}</span></div></div><div class="sb-user"><span class="av" style="width:36px;height:36px;font-size:16px">${esc(String(u.nick||u.name||'?').slice(0,1))}</span><div class="sb-uinfo"><b>${esc(u.nick||u.name||'')}</b><span>${esc(u.id||'')} · ${esc(u.group||'—')}</span></div></div>`;
+ if(sbb)sbb.innerHTML=`<button class="gh sb-rf" onclick="refreshAll()"><svg viewBox="0 0 24 24"><path d="${RF_PATH}"/></svg><span>${rfBusy?'更新中…':'重新整理'}</span></button><div class="sm" style="text-align:center;font-size:12px">alpha1.1${!API?' · 示範模式':!adm&&S.dirty?' · 待上傳':''}</div>`;
  const v=document.getElementById('v'),pg=anim;v.className=(pg?'pg':'');anim=false;
  v.innerHTML=(adm?{home:admHome,staff:admStaff,ann:admAnnTab,sched:schView,settings}:{home,input,stats,settings,sched:schView})[tab]();
  tick();pillMove();fx(pg)}
@@ -448,16 +510,20 @@ function tick(){if(!isAdm()){sync();const ms=S.active?Date.now()-S.active.start:
  const e=document.getElementById('clk');if(e){const d=new Date();e.innerHTML=`<div class="big">${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}</div><div class="sm">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 週${'日一二三四五六'[d.getDay()]}</div>`}}
 setInterval(tick,1000);
 function home(){
- let h='<div class="c" id="clk"></div>'+nextCard()+reqNotifCard(),a=S.active;
- if(!a){h+=done?`<div class="c pri" style="cursor:default">下班囉</div>`:`<button class="pri" onclick="inn()">上班</button>`;
+ const a=S.active,dk=isDesk(),clk='<div class="c" id="clk"></div>',nx=nextCard(),rq=reqNotifCard();
+ let mainBlk='';
+ if(!a){
+  mainBlk+=done?`<div class="c pri" style="cursor:default">下班囉</div>`:`<button class="pri" onclick="inn()">上班</button>`;
   if(done){const td=ld(Date.now()),L=S.logs.filter(l=>l.date==td);
-   h+=`<div class="c"><div class="t">打卡時間紀錄</div>${L.map(l=>`<div class="li"><span>${FD(l.date)}${l.start?` <span class="sm">${rng(l)}</span>`:''}</span><b>${f(l.hours)} hr</b></div>`).join('')||'<p class="sm">今天尚無紀錄</p>'}</div>${linkRow('out')}<p class="sm" style="text-align:center;margin:0">6 秒後自動回到首頁</p><button class="lb" onclick="done=false;render()">回到首頁</button>`}
-  else h+=annCard()+taskCard()}
- else{h+=confirm?`<div class="c"><div class="t">下班？</div><div class="sm" id="wk2" style="margin:-2px 0 10px"></div><div class="row"><button class="bad" onclick="out()">確定下班</button><button class="gh" onclick="confirm=false;render()">取消</button></div></div>`
-  :`<button class="pri" style="background:var(--s1);color:var(--ok);border-color:var(--ok)" onclick="confirm=true;render()">● 上班中 · ${ld(a.start)!==ld(Date.now())?ld(a.start).slice(5).replace('-','/')+' ':''}${hm(a.start)} 起<span id="wk" style="display:block;font-size:13px;font-weight:500;color:var(--mu);margin-top:3px"></span></button>`;
-  h+=linkRow('in')+todayHint()+(Date.now()-a.start>12*36e5?fgtCard():'')+`<div class="c"><div class="t">待辦事項</div>${TASKS.length?taskRows()+'<hr class="sep">':''}${S.todos.map((t,i)=>`<div class="li"><span style="${t.d?'text-decoration:line-through;opacity:.6':''}" onclick="S.todos[${i}].d=!S.todos[${i}].d;save();render()">${t.d?'☑':'☐'} ${esc(t.t)}</span><button class="x gh" onclick="S.todos.splice(${i},1);save();render()">✕</button></div>`).join('')}
-   <div class="row" style="margin-top:8px"><input id="td" placeholder="新增待辦…" style="margin:0;flex:3"><button style="flex:1" onclick="addT()">＋</button></div></div>`+annCard()}
- return h}
+   mainBlk+=`<div class="c"><div class="t">打卡時間紀錄</div>${L.map(l=>`<div class="li"><span>${FD(l.date)}${l.start?` <span class="sm">${rng(l)}</span>`:''}</span><b>${f(l.hours)} hr</b></div>`).join('')||'<p class="sm">今天尚無紀錄</p>'}</div>${linkRow('out')}<p class="sm" style="text-align:center;margin:0">6 秒後自動回到首頁</p><button class="lb" onclick="done=false;render()">回到首頁</button>`}
+ }else{
+  mainBlk+=confirm?`<div class="c"><div class="t">下班？</div><div class="sm" id="wk2" style="margin:-2px 0 10px"></div><div class="row"><button class="bad" onclick="out()">確定下班</button><button class="gh" onclick="confirm=false;render()">取消</button></div></div>`
+   :`<button class="pri" style="background:var(--s1);color:var(--ok);border-color:var(--ok)" onclick="confirm=true;render()">● 上班中 · ${ld(a.start)!==ld(Date.now())?ld(a.start).slice(5).replace('-','/')+' ':''}${hm(a.start)} 起<span id="wk" style="display:block;font-size:13px;font-weight:500;color:var(--mu);margin-top:3px"></span></button>`;
+  mainBlk+=linkRow('in')+todayHint()+(Date.now()-a.start>12*36e5?fgtCard():'')+`<div class="c"><div class="t">待辦事項</div>${TASKS.length?taskRows()+'<hr class="sep">':''}${S.todos.map((t,i)=>`<div class="li"><span style="${t.d?'text-decoration:line-through;opacity:.6':''}" onclick="S.todos[${i}].d=!S.todos[${i}].d;save();render()">${t.d?'☑':'☐'} ${esc(t.t)}</span><button class="x gh" onclick="S.todos.splice(${i},1);save();render()">✕</button></div>`).join('')}
+   <div class="row" style="margin-top:8px"><input id="td" placeholder="新增待辦…" style="margin:0;flex:3"><button style="flex:1" onclick="addT()">＋</button></div></div>`;
+ }
+ if(dk)return `<div class="dk-2col"><div class="dk-col">${clk}${mainBlk}</div><div class="dk-col">${nx}${rq}${annCard()}${!a?taskCard():''}</div></div>`;
+ return clk+nx+rq+mainBlk+(!a?(done?'':annCard()+taskCard()):annCard())}
 function addT(){const i=document.getElementById('td');if(i.value.trim()){S.todos.push({t:i.value.trim(),d:false});save();render()}}
 
 let ANN=[],RULES=[],TASKS=[],annOpen={};
@@ -522,11 +588,13 @@ function numOnly(el){const v=el.value.replace(/[^0-9.]/g,''),i=v.indexOf('.');el
 
 // ===== 手動輸入與統計 =====
 function input(){
- const bk=`<div class="row"><button class="gh" onclick="mode=null;editId=null;edKeep=null;edDraft=null;render()">返回</button>`;
- if(!mode)return `<div class="c"><div class="t">新增或修改哪一項？</div><div class="opt"><button class="lb" onclick="mode='d';render()">加保時數</button><button class="lb" onclick="mode='l';render()">打卡時間</button></div></div><details class="c" style="text-align:left;margin-top:18px"><summary class="sm" style="cursor:pointer">其他設定：上期累計</summary><div style="margin-top:12px"><label>上期累計加保時數 (hr)</label><input id="cy" type="number" inputmode="decimal" step="0.5" value="${S.carry}"><button class="gh" onclick="svC()">儲存上期累計</button></div></details>`;
- if(mode=='d')return `<div class="c" style="text-align:left"><div class="row"><div><label>年</label><input id="iy" type="text" inputmode="numeric" maxlength="4" value="${im.slice(0,4)}" style="text-align:center" oninput="this.value=this.value.replace(/\\D/g,'')" onchange="setIM()"></div><div><label>月</label><select id="imo" onchange="setIM()">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${i+1==+im.slice(5)?'selected':''}>${i+1}月</option>`).join('')}</select></div></div><label>${ML(im)}加保時數 (hr)</label><input id="dv" type="text" inputmode="decimal" oninput="numOnly(this)" value="${S.declared[im]??''}">${bk}<button class="pri" style="font-size:16px;padding:13px" onclick="svD()">儲存</button></div></div>`;
+ const dk=isDesk(),bk=`<div class="row"><button class="gh" onclick="mode=null;editId=null;edKeep=null;edDraft=null;render()">返回</button>`;
+ if(!mode){const c1=`<div class="c"><div class="t">新增或修改哪一項？</div><div class="opt"><button class="lb" onclick="mode='d';render()">加保時數</button><button class="lb" onclick="mode='l';render()">打卡時間</button></div></div>`,
+  c2=`<details class="c" style="text-align:left;${dk?'':'margin-top:18px'}"${dk?' open':''}><summary class="sm" style="cursor:pointer">其他設定：上期累計</summary><div style="margin-top:12px"><label>上期累計加保時數 (hr)</label><input id="cy" type="number" inputmode="decimal" step="0.5" value="${S.carry}"><button class="gh" onclick="svC()">儲存上期累計</button></div></details>`;
+  return dk?`<div class="dk-2col">${c1}${c2}</div>`:c1+c2}
+ if(mode=='d')return `<div class="c dk-narrow" style="text-align:left"><div class="row"><div><label>年</label><input id="iy" type="text" inputmode="numeric" maxlength="4" value="${im.slice(0,4)}" style="text-align:center" oninput="this.value=this.value.replace(/\\D/g,'')" onchange="setIM()"></div><div><label>月</label><select id="imo" onchange="setIM()">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${i+1==+im.slice(5)?'selected':''}>${i+1}月</option>`).join('')}</select></div></div><label>${ML(im)}加保時數 (hr)</label><input id="dv" type="text" inputmode="decimal" oninput="numOnly(this)" value="${S.declared[im]??''}">${bk}<button class="pri" style="font-size:16px;padding:13px" onclick="svD()">儲存</button></div></div>`;
  const d=edDraft||{},S0=d.s||{},E0=d.e||{};
- return `<div class="c" style="text-align:left"><label>日期</label><input id="ld" type="date" value="${d.date||ld(Date.now())}">
+ return `<div class="c dk-narrow" style="text-align:left"><label>日期</label><input id="ld" type="date" value="${d.date||ld(Date.now())}">
   <label>上班時間（選填）</label><div class="row"><select id="tsh" onchange="timeCalc()">${hOpts(23,S0.h)}</select><select id="tsm" onchange="timeCalc()">${mOpts(S0.m)}</select></div>
   <label>下班時間（選填，24 時＝午夜）</label><div class="row"><select id="teh" onchange="timeCalc()">${hOpts(24,E0.h)}</select><select id="tem" onchange="timeCalc()">${mOpts(E0.m)}</select></div>
   <label>時數 (hr)</label><input id="lh" type="text" inputmode="decimal" oninput="numOnly(this)" placeholder="選上下班時間會自動計算，也可手填" value="${d.hours!==undefined?d.hours:''}">
@@ -545,9 +613,10 @@ function svL(){if(!guard())return;const g=i=>document.getElementById(i).value,d=
  const o={id:'l'+Date.now(),date:d,hours:h};if(st){o.start=st;o.end=en}
  S.logs.push(o);editId=null;edKeep=null;edDraft=null;save();sm=d.slice(0,7);im=sm;mode=null;go('stats')}
 function stats(){const t=tot(),diff=t.a-t.d,L=S.logs.filter(l=>l.date.startsWith(sm)).sort((a,b)=>a.date<b.date?-1:1);
- return `<div class="c"><div class="row"><div><div class="t">總加保時數</div><div class="big dec" style="font-size:26px">${f(t.d)}</div></div><div><div class="t">已完成時數</div><div class="big ok" style="font-size:26px">${f(t.a)}</div></div><div><div class="t">本月已上班</div><div class="big ac" style="font-size:26px">${f(act(curM()))}</div></div></div><div class="sm" style="margin-top:10px">${diff>=0?'已超過加保 '+f(diff)+' hr':'還需補 '+f(-diff)+' hr'}</div></div>
- <div class="c"><div class="t">明細表</div><table><tr><th></th><th>加保時數</th><th>完成時數</th></tr><tr><td style="font-size:10pt">上期累計</td><td>${f(S.carry)}</td><td></td></tr>${mons().map(m=>`<tr><td>${ML(m)}</td><td class="dec">${S.declared[m]??''}</td><td class="ok">${S.logs.some(l=>l.date.startsWith(m))?f(act(m)):''}</td></tr>`).join('')}<tr><th>加總</th><th class="dec">${f(t.d)}</th><th class="ok">${f(t.a)}</th></tr></table></div>
- <div class="c"><div class="t">上班時數</div><select id="sm" onchange="sm=this.value;render()" style="margin-bottom:6px">${opts(sm)}</select>${L.map(l=>`<div class="li"><span>${FD(l.date)}${l.start?` <span class="sm">${rng(l)}</span>`:''}</span><span><b>${f(l.hours)} hr</b><button class="x gh" data-act="ed" data-id="${esc(String(l.id))}">✎</button><button class="x gh" data-act="del" data-id="${esc(String(l.id))}">✕</button></span></div>`).join('')||'<p class="sm">本月尚無紀錄</p>'}<div class="li" style="border:0"><b>小計</b><b class="ok">${f(act(sm))} hr</b></div></div>`}
+ const c1=`<div class="c"><div class="row"><div><div class="t">總加保時數</div><div class="big dec" style="font-size:26px">${f(t.d)}</div></div><div><div class="t">已完成時數</div><div class="big ok" style="font-size:26px">${f(t.a)}</div></div><div><div class="t">本月已上班</div><div class="big ac" style="font-size:26px">${f(act(curM()))}</div></div></div><div class="sm" style="margin-top:10px">${diff>=0?'已超過加保 '+f(diff)+' hr':'還需補 '+f(-diff)+' hr'}</div></div>`,
+  c2=`<div class="c"><div class="t">明細表</div><table><tr><th></th><th>加保時數</th><th>完成時數</th></tr><tr><td style="font-size:10pt">上期累計</td><td>${f(S.carry)}</td><td></td></tr>${mons().map(m=>`<tr><td>${ML(m)}</td><td class="dec">${S.declared[m]??''}</td><td class="ok">${S.logs.some(l=>l.date.startsWith(m))?f(act(m)):''}</td></tr>`).join('')}<tr><th>加總</th><th class="dec">${f(t.d)}</th><th class="ok">${f(t.a)}</th></tr></table></div>`,
+  c3=`<div class="c"><div class="t">上班時數</div><select id="sm" onchange="sm=this.value;render()" style="margin-bottom:6px">${opts(sm)}</select>${L.map(l=>`<div class="li"><span>${FD(l.date)}${l.start?` <span class="sm">${rng(l)}</span>`:''}</span><span><b>${f(l.hours)} hr</b><button class="x gh" data-act="ed" data-id="${esc(String(l.id))}">✎</button><button class="x gh" data-act="del" data-id="${esc(String(l.id))}">✕</button></span></div>`).join('')||'<p class="sm">本月尚無紀錄</p>'}<div class="li" style="border:0"><b>小計</b><b class="ok">${f(act(sm))} hr</b></div></div>`;
+ return isDesk()?`<div class="dk-2col"><div class="dk-col">${c1}${c2}</div><div class="dk-col">${c3}</div></div>`:c1+c2+c3}
 const delLog=id=>{if(confirm_('確定刪除這筆紀錄？')){S.logs=S.logs.filter(l=>String(l.id)!==String(id));save();render()}};
 function edLog(id){const l=S.logs.find(x=>String(x.id)===String(id));if(!l)return;editId=l.id;edKeep=l.start?{start:l.start,end:l.end}:null;edDraft={date:l.date,hours:l.hours,s:pr(l.start),e:pr(l.end)};tab='input';mode='l';anim=true;render()}
 
@@ -573,45 +642,52 @@ const nextShift=()=>!SCH.d||!S.user||isAdm()?null:(SCH.d.shifts||[]).filter(s=>m
 const partners=s=>[...new Set((ix().by[s.d]||[]).filter(x=>!mineS(x)&&x.s<s.e&&s.s<x.e).map(x=>sn(x.n)))];
 function nextCard(){const s=nextShift();if(!s)return'';const td=todayS(),lab=s.d==td?'今天':s.d==addD(td,1)?'明天':dlab(s.d),p=partners(s);
  return `<div class="c" style="text-align:left;cursor:pointer" data-act="gosch"><div class="t">下一班</div><div style="font-size:19px;font-weight:700">${lab} ${s.s}–${s.e}</div>${p.length?`<div class="sm" style="margin-top:4px">同班：${p.map(esc).join('、')}</div>`:''}</div>`}
-function schHead(){const adm=isAdm(),bd=REQ.todo>0?' ('+REQ.todo+')':'',vs=adm?[['week','週'],['month','月'],['req','申請'+bd],['att','出勤']]:[['my','我的班'],['week','週'],['month','月'],['req','申請'+bd]],fs=adm?[['all','全部'],['櫃檯','櫃檯'],['期刊','期刊']]:[['me','只看我的'],['all','全部'],['櫃檯','櫃檯'],['期刊','期刊']];
+function schHead(){const adm=isAdm(),dk=isDesk(),bd=REQ.todo>0?' ('+REQ.todo+')':'',vs=adm?[['week','週'],['month','月'],['req','申請'+bd],['att','出勤']]:[['my','我的班'],['week','週'],['month','月'],['req','申請'+bd]],fs=adm?[['all','全部'],['櫃檯','櫃檯'],['期刊','期刊']]:[['me','只看我的'],['all','全部'],['櫃檯','櫃檯'],['期刊','期刊']];
  if(adm&&SCH.v=='my')SCH.v='week';if(adm&&SCH.f=='me')SCH.f='all';
  const dr=adm&&SCH.d?SCH.d.periods.filter(p=>p.status!='已發布').map(p=>p.name):[];
- return `<div class="c" style="padding:10px 12px"><div class="chips">${vs.map(x=>`<button class="chip ${SCH.v==x[0]?'on':''}" data-act="sv" data-id="${x[0]}">${x[1]}</button>`).join('')}</div>
- ${SCH.v=='week'||SCH.v=='month'?`<div class="chips" style="margin-top:8px">${fs.map(x=>`<button class="chip ${SCH.f==x[0]?'on':''}" data-act="sf" data-id="${x[0]}">${x[1]}</button>`).join('')}</div>`:''}
- <div class="sm" style="margin-top:8px;display:flex;justify-content:space-between;align-items:center"><span>${SCH.ts?'更新於 '+hm(SCH.ts):''}${dr.length?' · <span class="tag w">草稿：'+esc(dr.join('、'))+'</span>':''}</span><button class="mini gh" onclick="schLoad(true)">${SCH.loading?'更新中…':'重新整理'}</button></div></div>`}
+ const vChips=`<div class="chips">${vs.map(x=>`<button class="chip ${SCH.v==x[0]?'on':''}" data-act="sv" data-id="${x[0]}">${x[1]}</button>`).join('')}</div>`,
+  fChips=SCH.v=='week'||SCH.v=='month'?`<div class="chips" style="margin-top:8px">${fs.map(x=>`<button class="chip ${SCH.f==x[0]?'on':''}" data-act="sf" data-id="${x[0]}">${x[1]}</button>`).join('')}</div>`:'',
+  meta=`<div class="sm" style="${dk?'':'margin-top:8px;'}display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${SCH.ts?'更新於 '+hm(SCH.ts):''}${dr.length?' · <span class="tag w">草稿：'+esc(dr.join('、'))+'</span>':''}</span><button class="mini gh" onclick="schLoad(true)">${SCH.loading?'更新中…':'重新整理'}</button></div>`;
+ return `<div class="c" style="padding:10px 12px">${dk?`<div class="sch-top">${vChips}${fChips}${meta}</div>`:vChips+fChips+meta}</div>`}
 function schView(){if(SCH.f===null)SCH.f=isAdm()?'all':'me';if(!SCH.wk){SCH.wk=wkStart(todayS());SCH.mo=todayS().slice(0,7);SCH.sel=todayS()}
  const h=schHead();if(!SCH.d)return h+`<div class="c"><p class="sm" style="margin:0">${SCH.err?'⚠️ '+esc(SCH.err)+'<br><br><button class="gh" onclick="schLoad(true)">重試</button>':'載入中…'}</p></div>`;
  if(!SCH.d.periods.length&&!isAdm())return h+'<div class="c"><p class="sm" style="margin:0">目前還沒有已發布的班表</p></div>';
  return h+rqForm()+({my:schMy,week:schWeek,month:schMonth,req:schReq,att:schAtt}[SCH.v]||schWeek)()}
-function dayBlock(d){const I=ix(),adm=isAdm(),c=I.cl[d],g={};
+function dayBlock(d,wkDesk){const I=ix(),adm=isAdm(),c=I.cl[d],g={};
  (I.by[d]||[]).filter(s=>adm?(SCH.f=='all'||s.g===SCH.f):selF(s)).forEach(s=>{const k=s.k+'|'+s.s+'|'+s.e;(g[k]=g[k]||{k:s.k,s:s.s,e:s.e,a:[]}).a.push(s)});
  let rows=Object.values(g),pi=pIdx(d);
  if(adm&&pi>=0){const dt=[0,6].includes(pd(d).getDay())?'週末':'平日';per()[pi].slots.filter(x=>x.type==dt).forEach(x=>{if(!(I.by[d]||[]).some(s=>s.k==x.k))rows.push({k:x.k,s:x.s,e:x.e,a:[]})})}
  rows.sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:a.k-b.k);
- const body=rows.map(r=>{const col=r.a.length?colS(r.a[0]):((slotOf(pi,r.k)||{}).color||'#8a8f9c');
-  if(SCH.ed&&SCH.ed.d==d&&SCH.ed.k==r.k)return schEditor(r,col);
-  return `<div class="shr"><span class="tm" style="--c:${col}">${r.s}–${r.e}</span><span class="nm">${r.a.map(s=>`<span class="${mineS(s)?'me':''}${s.x?' stp':''}">${esc(sn(s.n))}</span>`).join('、')||'<span class="sm">（空）</span>'}</span>${adm?`<button class="x gh" data-act="sed" data-id="${d}|${r.k}">✎</button>`:rqBtn(d,r)}</div>`}).join('');
+ const body=rows.map(r=>{const col=r.a.length?colS(r.a[0]):((slotOf(pi,r.k)||{}).color||'#8a8f9c'),isEd=SCH.ed&&SCH.ed.d==d&&SCH.ed.k==r.k;
+  if(!wkDesk&&isEd)return schEditor(r,col);
+  return `<div class="shr"${wkDesk&&isEd?' style="background:var(--acs);border-radius:8px;padding:6px"':''}><span class="tm" style="--c:${col}">${r.s}–${r.e}</span><span class="nm">${r.a.map(s=>`<span class="${mineS(s)?'me':''}${s.x?' stp':''}">${esc(sn(s.n))}</span>`).join('、')||'<span class="sm">（空）</span>'}</span>${adm?`<button class="x gh" data-act="sed" data-id="${d}|${r.k}">✎</button>`:rqBtn(d,r)}</div>`}).join('');
  return (c?`<div class="cl">${esc(c.k)}${c.t?'：'+esc(c.t):''}${c.stop?' · 停班':''}</div>`:'')+(body||'<p class="sm" style="margin:6px 0">沒有班</p>')}
 function schEditor(r,col){const names=(AD.data?AD.data.people.filter(p=>!p.admin):[]).map(p=>p.name);
- return `<div class="shr" style="display:block"><div><span class="tm" style="--c:${col}">${r.s}–${r.e}</span></div><input id="sedt" style="margin-top:8px" value="${esc(SCH.ed.text)}" placeholder="姓名，多人用「、」分隔"><div class="chips" style="margin:8px 0">${names.map(n=>`<button class="chip" data-act="sadd" data-id="${esc(n)}">${esc(sn(n))}</button>`).join('')}</div><div class="sm" style="margin-bottom:8px">例外時間：姓名(10:10) 或 姓名(18:00-21:00)</div><div class="row"><button class="gh" onclick="SCH.ed=null;render()">取消</button><button class="pri" style="font-size:15px;padding:10px" onclick="schSave()">儲存</button></div></div>`}
+ return `<div class="shr" style="display:block"><div><span class="tm" style="--c:${col}">${r.s}–${r.e}</span></div><input id="sedt" style="margin-top:8px" value="${esc(SCH.ed.text)}" placeholder="姓名，多人用「、」分隔"><div class="chips" style="margin:8px 0;justify-content:flex-start">${names.map(n=>`<button class="chip" data-act="sadd" data-id="${esc(n)}">${esc(sn(n))}</button>`).join('')}</div><div class="sm" style="margin-bottom:8px">例外時間：姓名(10:10) 或 姓名(18:00-21:00)</div><div class="row"><button class="gh" onclick="SCH.ed=null;render()">取消</button><button class="pri" style="font-size:15px;padding:10px" onclick="schSave()">儲存</button></div></div>`}
 async function schSave(){if(!SCH.ed||!guard())return;const t=document.getElementById('sedt').value.trim(),e=SCH.ed;
  try{const j=await post({action:'admin_sch_set',date:e.d,k:e.k,text:t});if(!j||!j.ok)return alert('儲存失敗：'+((j&&j.err)||'連線失敗'));SCH.ed=null;await schLoad(true);toast('已更新班表')}catch(x){alert('連線失敗')}}
-function schMy(){const td=todayS(),lim=addD(td,56),now=Date.now(),by={};
+function schMy(){const td=todayS(),lim=addD(td,56),now=Date.now(),by={},dk=isDesk();
  (SCH.d.shifts||[]).filter(s=>mineS(s)&&s.d>=td&&s.d<=lim&&!(s.d==td&&endMs(s)<now)).forEach(s=>{(by[s.d]=by[s.d]||[]).push(s)});
  const rows=Object.keys(by).sort().map(d=>{const a=by[d].sort((x,y)=>x.s<y.s?-1:1);
   return `<div class="pr" style="cursor:default"><div class="h"><span><b>${dlab(d)}</b>${d==td?'<span class="tag on">今天</span>':''}${a[0].x?'<span class="tag w">停班</span>':''}</span></div>${a.map(s=>{const p=partners(s),q=rqFor(s.d,s.k);return `<div class="shr" style="padding:6px 0;align-items:center"><span class="tm ${s.x?'stp':''}" style="--c:${colS(s)}">${s.s}–${s.e}</span><span class="nm sm" style="font-size:13px">${p.length?'同班：'+p.map(esc).join('、'):''}</span><span style="white-space:nowrap">${s.x?'':`<button class="mini gh" data-act="rq" data-id="${s.d}|${s.k}">${q?esc(q.st):'調整'}</button>`}</span></div>`}).join('')}</div>`}).join('');
- return `<div class="c" style="text-align:left"><div class="t">我的班（未來 8 週）</div>${rows||'<p class="sm" style="margin:6px 0">目前沒有排到班（或班表尚未發布）</p>'}</div>`}
-function schWeek(){const a=SCH.wk,td=todayS();
+ return `<div class="c" style="text-align:left"><div class="t">我的班（未來 8 週）</div>${rows?`<div class="${dk?'dk-2col-grid':''}">${rows}</div>`:'<p class="sm" style="margin:6px 0">目前沒有排到班（或班表尚未發布）</p>'}</div>`}
+function schWeek(){const a=SCH.wk,td=todayS(),dk=isDesk();
  let h=`<div class="row" style="align-items:center;gap:8px"><button class="gh" data-act="swk" data-id="-7">‹</button><button class="gh" style="flex:2" data-act="swk" data-id="0">${dlab(a).slice(0,-3)} – ${dlab(addD(a,6)).slice(0,-3)}</button><button class="gh" data-act="swk" data-id="7">›</button></div>`;
- for(let i=0;i<7;i++){const d=addD(a,i);h+=`<div class="c" style="text-align:left;${d==td?'border-color:var(--ac)':''}"><div class="t">${dlab(d)}${d==td?' · 今天':''}</div>${dayBlock(d)}</div>`}return h}
-function schMonth(){const m=SCH.mo,first=m+'-01',td=todayS(),I=ix();let d=wkStart(first),y=+m.slice(0,4),mo=+m.slice(5),last=ld(new Date(y,mo,0)),end=addD(last,6-pd(last).getDay());
- let h=`<div class="row" style="align-items:center;gap:8px"><button class="gh" data-act="smo" data-id="-1">‹</button><button class="gh" style="flex:2" data-act="smo" data-id="0">${y} 年 ${mo} 月</button><button class="gh" data-act="smo" data-id="1">›</button></div>`,g=WDN.map(x=>`<div class="wd">${x}</div>`).join('');
+ if(dk&&isAdm()&&SCH.ed){const pi=pIdx(SCH.ed.d),sl=slotOf(pi,SCH.ed.k)||{s:'',e:'',color:'#8a8f9c'};h+=`<div class="c" style="text-align:left;border-color:var(--ac)"><div class="t">編輯班表 · ${dlab(SCH.ed.d)}</div>${schEditor({s:sl.s||'',e:sl.e||''},sl.color||'#8a8f9c')}</div>`}
+ let cards='';
+ for(let i=0;i<7;i++){const d=addD(a,i);cards+=`<div class="c" style="text-align:left;${d==td?'border-color:var(--ac)':''}"><div class="t">${dlab(d)}${d==td?' · 今天':''}</div>${dayBlock(d,dk)}</div>`}
+ return h+(dk?`<div class="dk-wk7">${cards}</div>`:cards)}
+function schMonth(){const m=SCH.mo,first=m+'-01',td=todayS(),I=ix(),dk=isDesk();let d=wkStart(first),y=+m.slice(0,4),mo=+m.slice(5),last=ld(new Date(y,mo,0)),end=addD(last,6-pd(last).getDay());
+ const nav=`<div class="row" style="align-items:center;gap:8px"><button class="gh" data-act="smo" data-id="-1">‹</button><button class="gh" style="flex:2" data-act="smo" data-id="0">${y} 年 ${mo} 月</button><button class="gh" data-act="smo" data-id="1">›</button></div>`,lim=dk?8:3;
+ let g=WDN.map(x=>`<div class="wd">${x}</div>`).join('');
+ const sd=SCH.sel&&SCH.sel.slice(0,7)==m?SCH.sel:(dk?(td.slice(0,7)==m?td:first):null);
  for(;d<=end;d=addD(d,1)){const sh=(I.by[d]||[]).filter(s=>isAdm()?(SCH.f=='all'||s.g===SCH.f):selF(s)),c=I.cl[d];let k=c?`<div class="mk x">${esc(c.k)}</div>`:'';
   if(SCH.f=='me'&&!isAdm())k+=sh.map(s=>`<div class="mk me ${s.x?'stp':''}" style="--c:${colS(s)};color:${txtOn(colS(s))}">${hh(s.s)}-${hh(s.e)}</div>`).join('');
-  else{k+=sh.slice(0,3).map(s=>`<div class="mk ${mineS(s)?'me':''} ${s.x?'stp':''}" style="--c:${colS(s)};color:${txtOn(colS(s))}">${esc(sn(s.n))}</div>`).join('');if(sh.length>3)k+=`<div class="mk" style="--c:#666">+${sh.length-3}</div>`}
-  g+=`<div class="mc ${d.slice(0,7)!=m?'ot':''} ${d==td?'td':''} ${d==SCH.sel?'sl':''}" data-act="sday" data-id="${d}"><div class="dn">${+d.slice(8)}</div>${k}</div>`}
- h+=`<div class="c" style="padding:8px 6px"><div class="mg">${g}</div></div>`;
- const sd=SCH.sel&&SCH.sel.slice(0,7)==m?SCH.sel:null;if(sd)h+=`<div class="c" style="text-align:left"><div class="t">${dlab(sd)}</div>${dayBlock(sd)}</div>`;return h}
+  else{k+=sh.slice(0,lim).map(s=>`<div class="mk ${mineS(s)?'me':''} ${s.x?'stp':''}" style="--c:${colS(s)};color:${txtOn(colS(s))}">${dk?hh(s.s)+' ':''}${esc(sn(s.n))}</div>`).join('');if(sh.length>lim)k+=`<div class="mk" style="--c:#666">+${sh.length-lim}</div>`}
+  g+=`<div class="mc ${d.slice(0,7)!=m?'ot':''} ${d==td?'td':''} ${d==sd?'sl':''}" data-act="sday" data-id="${d}"><div class="dn">${+d.slice(8)}</div>${k}</div>`}
+ const cal=`<div class="c" style="padding:8px 6px"><div class="mg">${g}</div></div>`,
+  det=sd?`<div class="c" style="text-align:left"><div class="t">${dlab(sd)}</div>${dayBlock(sd,false)}</div>`:'';
+ return dk?`<div class="dk-mo-wrap"><div class="dk-col">${nav}${cal}</div><div class="dk-col dk-sticky">${det}</div></div>`:nav+cal+det}
 
 const RQACT=['待對方同意','開放中','待核准'];
 let REQ={items:null,todo:0},RQF=null,CAL={url:'',msg:''},ATT={r:'today',data:null,busy:false,all:false,err:''};
@@ -623,7 +699,7 @@ const todayHint=()=>{if(!SCH.d||isAdm())return'';const L=myToday().sort((a,b)=>a
 function rqForm(){if(!RQF)return'';const f=RQF,me=S.user,td=todayS(),ms=(SCH.d.shifts||[]).find(s=>s.d==f.d&&s.k==f.k&&mineS(s));if(!ms){RQF=null;return''}
  const sl=slotOf(ms.p,ms.k)||{name:'班'},ppl=[...new Map((SCH.d.shifts||[]).filter(s=>s.i&&s.i!==me.id).map(s=>[s.i,{i:s.i,n:s.n,g:s.g}])).values()].sort((a,b)=>a.n.localeCompare(b.n,'zh-Hant'));
  const popt=(sel,first)=>`<option value="">${first}</option>`+ppl.map(p=>`<option value="${esc(p.i)}" ${sel==p.i?'selected':''}>${esc(sn(p.n))}（${esc(p.g||'—')}）</option>`).join('');
- let h=`<div class="c" style="text-align:left;border-color:var(--ac)"><div class="t">申請調整</div><div style="font-weight:700;margin-bottom:8px">${dlab(f.d)} ${esc(sl.name)} ${ms.s}–${ms.e}</div><div class="chips" style="margin-bottom:6px">${['請假','代班','換班'].map(t=>`<button class="chip ${f.type==t?'on':''}" data-act="rqt" data-id="${t}">${t}</button>`).join('')}</div>`;
+ let h=`<div class="c dk-narrow" style="text-align:left;border-color:var(--ac)"><div class="t">申請調整</div><div style="font-weight:700;margin-bottom:8px">${dlab(f.d)} ${esc(sl.name)} ${ms.s}–${ms.e}</div><div class="chips" style="margin-bottom:6px;justify-content:flex-start">${['請假','代班','換班'].map(t=>`<button class="chip ${f.type==t?'on':''}" data-act="rqt" data-id="${t}">${t}</button>`).join('')}</div>`;
  if(f.type=='代班')h+=`<label>找誰代班</label><select onchange="RQF.target=this.value">${popt(f.target,'開放給同組同仁（先接先得）')}</select>`;
  if(f.type=='換班'){h+=`<label>跟誰換</label><select onchange="RQF.target=this.value;RQF.d2='';RQF.k2='';render()">${popt(f.target,'請選擇')}</select>`;
   if(f.target){const o=(SCH.d.shifts||[]).filter(s=>s.i===f.target&&!s.x&&s.d>=td&&s.d<=addD(td,56)&&!(s.d==f.d&&s.k==f.k)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.s<b.s?-1:1);
@@ -642,8 +718,11 @@ function rqCard(q){const me=S.user,adm=isAdm(),act=RQACT.includes(q.st),cls=q.st
  return `<div class="pr" style="cursor:default"><div class="h"><span><b>${esc(q.type)}</b> ${esc(sn(q.an))}${q.tn?' → '+esc(sn(q.tn)):q.type=='代班'&&q.st=='開放中'?' → 開放中':''}</span><span class="tag ${cls}">${esc(q.st)}</span></div><div class="sm">${dlab(q.d)} ${esc(q.tx)}${q.type=='換班'?'<br>⇄ '+dlab(q.d2)+' '+esc(q.tx2):''}</div>${q.why?`<div class="sm">理由：${esc(q.why)}</div>`:''}${q.note?`<div class="sm">備註：${esc(q.note)}</div>`:''}<div class="sm" style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px"><span>${esc(q.t0||'')}</span><span style="white-space:nowrap">${b}</span></div></div>`}
 function schReq(){const L=REQ.items;if(!L)return '<div class="c"><p class="sm" style="margin:0">載入中…</p></div>';const me=S.user,adm=isAdm(),A=[],B=[],C=[];
  L.forEach(q=>{const act=RQACT.includes(q.st);if(adm){if(q.st=='待核准')A.push(q);else if(act)B.push(q);else C.push(q)}else{if((q.st=='待對方同意'&&q.tid===me.id)||q.open)A.push(q);else if((q.aid===me.id||q.tid===me.id)&&act)B.push(q);else C.push(q)}});
- const sec=(t,a,em)=>`<div class="c" style="text-align:left"><div class="t">${t}</div>${a.length?a.map(rqCard).join(''):`<p class="sm" style="margin:6px 0">${em}</p>`}</div>`;
- return sec(adm?'待核准':'需要我處理',A,adm?'目前沒有待核准申請':'目前沒有待處理申請')+sec(adm?'處理中（待對方同意）':'我的申請（處理中）',B,'沒有處理中申請')+sec('歷史紀錄',C.slice(0,25),'尚無紀錄')}
+ const sec=(t,a,em)=>`<div class="c" style="text-align:left"><div class="t">${t}</div>${a.length?a.map(rqCard).join(''):`<p class="sm" style="margin:6px 0">${em}</p>`}</div>`,
+  s1=sec(adm?'待核准':'需要我處理',A,adm?'目前沒有待核准申請':'目前沒有待處理申請'),
+  s2=sec(adm?'處理中（待對方同意）':'我的申請（處理中）',B,'沒有處理中申請'),
+  s3=sec('歷史紀錄',C.slice(0,25),'尚無紀錄');
+ return isDesk()?`<div class="dk-2col"><div class="dk-col">${s1}${s2}</div><div class="dk-col">${s3}</div></div>`:s1+s2+s3}
 
 const calCard=()=>`<div class="c" style="text-align:left"><b style="font-size:15px">同步我的班表到手機行事曆</b><p class="sm" style="margin:6px 0 12px;line-height:1.6">可下載 .ics 檔案單次匯入，或取得個人專屬訂閱連結（換班核准後行事曆會自動更新）。</p><div class="row" style="gap:8px"><button class="gh" onclick="calDl()">下載班表 (.ics)</button><button class="gh" onclick="calSub()">自動更新訂閱連結</button></div>${CAL.msg?`<p class="sm" style="margin:8px 0 0">${esc(CAL.msg)}</p>`:''}${CAL.url?`<input readonly id="calu" value="${esc(CAL.url)}" onclick="this.select()" style="margin-top:10px"><div class="row" style="gap:8px;margin-top:8px"><button class="gh" onclick="calCopy()">複製連結</button><button class="gh" onclick="location.href='${esc(CAL.url.replace(/^https?:/,'webcal:'))}'">iPhone 一鍵訂閱</button></div><p class="sm" style="margin:8px 0 0;line-height:1.6">iPhone：直接點「iPhone 一鍵訂閱」。<br>Android：用電腦開啟 Google 日曆 →「其他日曆」→「透過網址新增」。<br>此連結為個人專屬，請勿外流。</p>`:''}</div>`;
 async function calDl(d,k){if(!guard())return;try{const j=await api(d?{action:'ics',d,k:+k}:{action:'ics'});if(j&&j.ok){dl(d?'班表-'+d+'.ics':'我的班表.ics',j.text,'text/calendar');CAL.msg='已下載 .ics，請用行事曆開啟匯入。';render()}else alert('下載失敗')}catch(e){alert('連線失敗')}}
@@ -652,19 +731,21 @@ function calCopy(){const e=document.getElementById('calu');if(!e)return;try{navi
 
 async function attLoad(){const td=todayS(),r=ATT.r,from=r=='yday'?addD(td,-1):r=='week'?addD(td,-6):td,to=r=='yday'?addD(td,-1):td;ATT.busy=true;ATT.err='';if(tab=='sched')render();
  try{const j=await api({action:'admin_attend',from,to});if(!j||!j.ok)throw new Error((j&&j.err)||'無法連線');ATT.data=j}catch(e){ATT.err=e.message}ATT.busy=false;if(tab=='sched'&&!busyEl())render()}
-function schAtt(){const a=ATT;if(!a.data&&!a.busy&&!a.err)setTimeout(attLoad,0);
+function schAtt(){const a=ATT,dk=isDesk();if(!a.data&&!a.busy&&!a.err)setTimeout(attLoad,0);
  const chips=`<div class="c" style="padding:10px 12px"><div class="chips">${[['today','今天'],['yday','昨天'],['week','近 7 天']].map(x=>`<button class="chip ${a.r==x[0]?'on':''}" data-act="atr" data-id="${x[0]}">${x[1]}</button>`).join('')}</div></div>`;
  if(a.err)return chips+`<div class="c"><p class="sm" style="margin:0">⚠️ ${esc(a.err)}</p></div>`;if(!a.data)return chips+'<div class="c"><p class="sm" style="margin:0">計算中…</p></div>';
- const d=a.data,c=d.counts,rows=d.rows.filter(x=>a.all||x.bad).map(x=>`<div class="pr" style="cursor:default"><div class="h"><span><b>${esc(sn(x.n))}</b><span class="tag">${esc(x.g||'—')}</span></span><span class="tag ${x.bad?'bad':x.st=='正常'||x.st=='上班中'?'on':''}">${esc(x.st)}</span></div><div class="sm">${dlab(x.d)}${x.sched?'　排定 '+x.sched:''}${x.logt?'　打卡 '+esc(x.logt):''}</div></div>`).join('');
+ const d=a.data,c=d.counts,list=d.rows.filter(x=>a.all||x.bad);
+ const body=dk?(list.length?`<table class="att-tbl"><tr><th>日期</th><th>姓名</th><th>組別</th><th>排定時段</th><th>實際打卡</th><th>狀態</th></tr>${list.map(x=>`<tr><td>${dlab(x.d)}</td><td><b>${esc(sn(x.n))}</b></td><td><span class="tag" style="margin:0">${esc(x.g||'—')}</span></td><td>${esc(x.sched||'—')}</td><td>${esc(x.logt||'—')}</td><td><span class="tag ${x.bad?'bad':x.st=='正常'||x.st=='上班中'?'on':''}" style="margin:0">${esc(x.st)}</span></td></tr>`).join('')}</table>`:'<p class="sm" style="margin:6px 0">沒有異常項目 🎉</p>')
+  :(list.map(x=>`<div class="pr" style="cursor:default"><div class="h"><span><b>${esc(sn(x.n))}</b><span class="tag">${esc(x.g||'—')}</span></span><span class="tag ${x.bad?'bad':x.st=='正常'||x.st=='上班中'?'on':''}">${esc(x.st)}</span></div><div class="sm">${dlab(x.d)}${x.sched?'　排定 '+x.sched:''}${x.logt?'　打卡 '+esc(x.logt):''}</div></div>`).join('')||'<p class="sm" style="margin:6px 0">沒有異常項目 🎉</p>');
  return chips+`<div class="c" style="text-align:left"><div class="t">${d.from==d.to?dlab(d.from):dlab(d.from)+' – '+dlab(d.to)}　<span class="sm">（容許 ${d.tol} 分鐘）</span></div><div class="row" style="gap:0;text-align:center;margin:8px 0"><div style="flex:1"><div class="big" style="font-size:24px">${c.ok}/${c.shifts}</div><div class="sm">正常</div></div><div style="flex:1"><div class="big" style="font-size:24px">${c.late+c.early}</div><div class="sm">遲到／早退</div></div><div style="flex:1"><div class="big" style="font-size:24px">${c.absent}</div><div class="sm">缺勤</div></div><div style="flex:1"><div class="big" style="font-size:24px">${c.extra}</div><div class="sm">排班外</div></div></div>
- <label style="display:flex;gap:8px;align-items:center;margin:0 0 6px"><input type="checkbox" style="width:auto;margin:0" ${a.all?'checked':''} onchange="ATT.all=this.checked;render()">連正常的也顯示</label>${rows||'<p class="sm" style="margin:6px 0">沒有異常項目 🎉</p>'}</div>`}
+ <label style="display:flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" style="width:auto;margin:0" ${a.all?'checked':''} onchange="ATT.all=this.checked;render()">連正常的也顯示</label>${body}</div>`}
 
 // ===== 事件委派與雪花動效 =====
 const ACT={
- set:id=>{setSec=id;anim=true;render()},del:delLog,ed:edLog,adp:adOpen,adle:adLe,adld:adLd,
+ set:id=>{setSec=id;anim=!isDesk();render()},del:delLog,ed:edLog,adp:adOpen,adle:adLe,adld:adLd,
  aae:r=>{AD.annRow=+r;render()},aad:adAd,atd:adTd,
  att:(r,el)=>adWrite({action:'admin_task_toggle',row:+r,on:el.dataset.on!='1'},'已更新任務狀態',()=>{AD.task=null}),
- dtog:id=>{AD.dutyOpen[id]=!AD.dutyOpen[id];render()},
+ dtog:id=>{AD.dutyOpen[id]=!(AD.dutyOpen[id]===undefined?isDesk():!!AD.dutyOpen[id]);render()},
  sv:v=>{SCH.v=v;SCH.ed=null;render();if(v=='att')attLoad()},
  rq:v=>{const p=v.split('|'),q=rqFor(p[0],+p[1]);if(q){SCH.v='req';render();return}RQF={d:p[0],k:+p[1],type:'請假',target:'',d2:'',k2:'',why:''};render();const e=document.getElementById('v');if(e)e.scrollTop=0},
  rqt:t=>{if(RQF){RQF.type=t;RQF.target='';RQF.d2='';RQF.k2='';render()}},rqa:v=>{const p=v.split('|');rqAct(p[0],p[1])},
@@ -672,7 +753,7 @@ const ACT={
  swk:n=>{SCH.wk=+n?addD(SCH.wk,+n):wkStart(todayS());SCH.ed=null;render()},
  smo:n=>{const a=SCH.mo.split('-'),d=+n?new Date(+a[0],+a[1]-1+(+n),1):new Date();SCH.mo=ld(d).slice(0,7);SCH.sel=+n?null:todayS();SCH.ed=null;render()},
  sday:d=>{SCH.sel=d;SCH.ed=null;render()},gosch:()=>go('sched'),
- sed:v=>{const p=v.split('|'),r=((SCH.d.raw||[]).find(x=>x.d==p[0]&&x.k==+p[1])||{}).t||'';SCH.ed={d:p[0],k:+p[1],text:r};render()},
+ sed:v=>{const p=v.split('|'),r=((SCH.d.raw||[]).find(x=>x.d==p[0]&&x.k==+p[1])||{}).t||'';SCH.ed={d:p[0],k:+p[1],text:r};render();if(isDesk()&&SCH.v=='week'){const e=document.getElementById('v');if(e)e.scrollTop=0}},
  sadd:n=>{const e=document.getElementById('sedt');if(!e)return;const t=e.value.trim();e.value=t?(t.endsWith('、')?t:t+'、')+n:n;SCH.ed.text=e.value}
 };
 document.getElementById('v')?.addEventListener?.('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-act]');if(!b)return;const fn=ACT[b.getAttribute('data-act')];if(fn)fn(b.getAttribute('data-id'),b)});
