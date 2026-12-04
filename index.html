@@ -14,11 +14,11 @@
 :root{--bg:#0b1020;--s1:rgba(34,46,82,.45);--s2:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);--tx:#e8edff;--mu:#9aa6cc;--ac:#38d5ff;--acs:#7fe3ff1f;--blue:#9fd8ff;--blueT:#0b2a44;--dec:#ffc857;--ok:#4ade9a;--bad:#ff6b7a;--pill:rgba(255,255,255,.14);--snow:255,255,255;--b1:rgba(56,213,255,.30);--b2:rgba(150,110,255,.28);--b3:rgba(56,213,255,.16);--shc:rgba(0,0,0,.5);box-sizing:border-box}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eaf0fb;--s1:rgba(255,255,255,.78);--s2:rgba(255,255,255,.7);--line:rgba(60,80,130,.28);--tx:#16203a;--mu:#46537a;--ac:#0a8fd0;--acs:#0a8fd01a;--blue:#cfe9fb;--blueT:#0b3a5e;--dec:#b27a00;--ok:#0f9d62;--bad:#d1384a;--pill:rgba(10,143,208,.14);--snow:100,140,205;--b1:rgba(10,143,208,.25);--b2:rgba(150,110,255,.18);--b3:rgba(10,143,208,.12);--shc:rgba(50,70,120,.3)}}
 :root[data-theme="light"]{--bg:#eaf0fb;--s1:rgba(255,255,255,.78);--s2:rgba(255,255,255,.7);--line:rgba(60,80,130,.28);--tx:#16203a;--mu:#46537a;--ac:#0a8fd0;--acs:#0a8fd01a;--blue:#cfe9fb;--blueT:#0b3a5e;--dec:#b27a00;--ok:#0f9d62;--bad:#d1384a;--pill:rgba(10,143,208,.14);--snow:100,140,205;--b1:rgba(10,143,208,.25);--b2:rgba(150,110,255,.18);--b3:rgba(10,143,208,.12);--shc:rgba(50,70,120,.3)}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-html{min-height:100dvh;background-color:var(--bg);background-image:radial-gradient(60% 38% at 12% 0%,var(--b1),transparent 70%),radial-gradient(55% 40% at 100% 35%,var(--b2),transparent 70%),radial-gradient(70% 40% at 25% 100%,var(--b3),transparent 70%);background-attachment:fixed}
-body{background:transparent;color:var(--tx);font:16px/1.45 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
-#app{position:relative;z-index:1;max-width:430px;margin:0 auto;height:100dvh!important;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 2px)!important}
-main{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:10px 14px 18px}
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+html{background-color:var(--bg);background-image:radial-gradient(60% 38% at 12% 0%,var(--b1),transparent 70%),radial-gradient(55% 40% at 100% 35%,var(--b2),transparent 70%),radial-gradient(70% 40% at 25% 100%,var(--b3),transparent 70%)}
+body{background:transparent;color:var(--tx);font:16px/1.45 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;position:fixed;inset:0}
+#app{position:fixed;inset:0;z-index:1;width:100%;max-width:430px;margin:0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 2px)!important}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:10px 14px 18px}
 main>*{transform-origin:50% 0}
 h1{font-size:13px;letter-spacing:.18em;color:var(--mu);margin:0;font-weight:600;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 h1 .nick{color:var(--ac);font-size:15px;letter-spacing:0;text-transform:none;font-weight:600;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -253,7 +253,12 @@ function navShape(){if(isDesk())return;const n=document.querySelector('nav');if(
  document.getElementById('navbg').style.clipPath=`path('${d}')`;
  document.getElementById('navsvg').innerHTML=`<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs><path d="${d}" fill="none" style="stroke:var(--line)" stroke-width="1"/><path d="${d}" fill="none" stroke="url(#ng)" stroke-width="1.2"/>`}
 function pillMove(){if(isDesk())return;navShape();const b=document.querySelector('nav button[data-t].on'),p=document.getElementById('pill');if(!b||!p)return;if(b.dataset.t=='home'){p.style.opacity=0;return}p.style.opacity=1;p.style.width=b.offsetWidth+'px';p.style.transform='translateX('+b.offsetLeft+'px)'}
-window.addEventListener('resize',()=>{const d=isDesk();if(d!==_dk){_dk=d;if(!busyEl())render()}else pillMove()});
+function fixVP(){try{if(window.scrollY||window.scrollX)window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}catch(e){}requestAnimationFrame(pillMove)}
+['pageshow','focus','orientationchange'].forEach(ev=>window.addEventListener(ev,()=>{setTimeout(fixVP,60);setTimeout(fixVP,260)}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(fixVP,60);setTimeout(fixVP,300)}});
+document.addEventListener('focusout',()=>{setTimeout(()=>{if(!busyEl())fixVP()},120)});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{if(!busyEl()){setTimeout(fixVP,60);setTimeout(fixVP,250)}});
+window.addEventListener('resize',()=>{const d=isDesk();if(d!==_dk){_dk=d;if(!busyEl())render()}else fixVP()});
 function fx(pg){const v=document.getElementById('v');if(v&&pg){v.style.scrollBehavior='auto';v.scrollTop=0;v.style.scrollBehavior=''}}
 document.getElementById('v')?.addEventListener?.('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;const v=document.getElementById('v');if(v)window.__sy=v.scrollTop})}},{passive:true});
 
@@ -470,7 +475,7 @@ function adTask(){const d=AD.task;if(!d)return adLoad();
 function adSaveTask(){const id=document.getElementById('atp').value,t=document.getElementById('att').value.trim();if(!id||!t)return alert('請選人員並輸入任務內容');adWrite({action:'admin_task_save',id,task:t,end:document.getElementById('ate').value,on:true},'已指派任務',()=>{AD.task=null})}
 const adTd=row=>{if(confirm_('確定刪除這則指派任務？'))adWrite({action:'admin_task_del',row:+row},'已刪除任務',()=>{AD.task=null})};
 
-// ===== 重新整理（手機下拉手勢 + 電腦側邊欄按鈕） =====
+// ===== 重新整理（按鈕 + 下拉手勢） =====
 const RF_PATH='M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z',ARR_PATH='M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z';
 let rfBusy=false;const PTR_TH=54;
 function toast(m){try{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}catch(e){}}
@@ -501,7 +506,7 @@ function render(){
  if(sbb)sbb.innerHTML=`<button class="gh sb-rf" onclick="refreshAll()"><svg viewBox="0 0 24 24"><path d="${RF_PATH}"/></svg><span>${rfBusy?'更新中…':'重新整理'}</span></button><div class="sm" style="text-align:center;font-size:12px">alpha1.0${!API?' · 示範模式':!adm&&S.dirty?' · 待上傳':''}</div>`;
  const v=document.getElementById('v'),pg=anim;v.className=(pg?'pg':'');anim=false;
  v.innerHTML=(adm?{home:admHome,staff:admStaff,ann:admAnnTab,sched:schView,settings}:{home,input,stats,settings,sched:schView})[tab]();
- tick();pillMove();fx(pg)}
+ tick();pillMove();fx(pg);if(!busyEl())fixVP()}
 
 // ===== 工讀生首頁、打卡與待辦（僅一般人員） =====
 function tick(){if(!isAdm()){sync();const ms=S.active?Date.now()-S.active.start:0,mm=Math.max(0,Math.floor(ms/6e4)),w=document.getElementById('wk'),w2=document.getElementById('wk2');
@@ -562,7 +567,7 @@ async function stPull(){if(!API||!S.user||!S.user.token||isAdm())return;
  else if(on&&sT&&JSON.stringify(sT)!==JSON.stringify(S.todos||[])){S.todos=sT;ch=true}
  else if(!on&&S.active){S.active=null;confirm=false;ch=true}
  if(ch){stLast=stSig();persist();if(!busyEl())render()}}
-function inn(){if(!guard())return;openPunch('in');const h=nowHits(true);S.todos=ruleItems(h).map(t=>({t,d:false}));S.lastP=nowHits().join(',');S.active={start:Date.now()};confirm=false;done=false;save();render();pushStatus()}
+function inn(){if(!guard())return;openPunch('in');const h=nowHits(true);S.todos=ruleItems(h).map(t=>({t,d:false}));S.lastP=nowHits().join(',');S.active={start:Date.now()};confirm=false;done=false;save();render();setTimeout(fixVP,120);pushStatus()}
 function sync(){if(!S.active)return;const h=nowHits(),k=h.join(',');if(k===S.lastP)return;S.lastP=k;let add=0;ruleItems(h).forEach(t=>{if(!S.todos.some(x=>x.t===t)){S.todos.push({t,d:false});add++}});save();if(add&&tab=='home'&&!busyEl())render()}
 let _g=0,doneT=0,editId=null,edKeep=null,edDraft=null;const guard=()=>{if(_g)return false;_g=1;setTimeout(()=>_g=0,900);return true};
 const rng=l=>l.start+'–'+(l.end&&l.end<l.start?'次日 ':'')+l.end;
@@ -578,7 +583,7 @@ function fixOut(){const g=i=>document.getElementById(i).value,d=g('fd'),h=g('fh'
  if(e<=S.active.start)return alert('下班時間必須晚於上班時間');if(e>Date.now())return alert('下班時間不能晚於現在');
  if(!confirm_('補登下班時間 '+d+' '+pad(+h)+':'+pad(+m)+'\n將記錄 '+f(calc(e-S.active.start))+' hr，確定嗎？'))return;outAt(e)}
 function outAt(e){if(!guard()||!S.active)return;const s=S.active.start;if(e<=s)e=s+60000;
- S.logs.push({id:'l'+Date.now(),date:ld(s),start:hm(s),end:hm(e),hours:calc(e-s)});S.active=null;confirm=false;done=true;save();render();pushStatus();
+ S.logs.push({id:'l'+Date.now(),date:ld(s),start:hm(s),end:hm(e),hours:calc(e-s)});S.active=null;confirm=false;done=true;save();render();setTimeout(fixVP,120);pushStatus();
  clearTimeout(doneT);doneT=setTimeout(()=>{if(done&&!S.active){done=false;if(tab=='home')render()}},6000)}
 function out(){if(_g)return;const ms=Date.now()-S.active.start;if(ms>12*36e5&&!confirm_('已連續打卡 '+Math.floor(ms/36e5)+' 小時，確定要以「現在」下班嗎？\n若忘記下班請按取消，改用下方「補登下班時間」。'))return;openPunch('out');outAt(Date.now())}
 function resetLocal(){
@@ -736,8 +741,8 @@ function schAtt(){const a=ATT,dk=isDesk();if(!a.data&&!a.busy&&!a.err)setTimeout
  if(a.err)return chips+`<div class="c"><p class="sm" style="margin:0">⚠️ ${esc(a.err)}</p></div>`;if(!a.data)return chips+'<div class="c"><p class="sm" style="margin:0">計算中…</p></div>';
  const d=a.data,c=d.counts,list=d.rows.filter(x=>a.all||x.bad);
  const body=dk?(list.length?`<table class="att-tbl"><tr><th>日期</th><th>姓名</th><th>組別</th><th>排定時段</th><th>實際打卡</th><th>狀態</th></tr>${list.map(x=>`<tr><td>${dlab(x.d)}</td><td><b>${esc(sn(x.n))}</b></td><td><span class="tag" style="margin:0">${esc(x.g||'—')}</span></td><td>${esc(x.sched||'—')}</td><td>${esc(x.logt||'—')}</td><td><span class="tag ${x.bad?'bad':x.st=='正常'||x.st=='上班中'?'on':''}" style="margin:0">${esc(x.st)}</span></td></tr>`).join('')}</table>`:'<p class="sm" style="margin:6px 0">沒有異常項目 🎉</p>')
-  :(list.map(x=>`<div class="pr" style="cursor:default"><div class="h"><span><b>${esc(sn(x.n))}</b><span class="tag">${esc(x.g||'—')}</span></span><span class="tag ${x.bad?'bad':x.st=='正常'||x.st=='上班中'?'on':''}">${esc(x.st)}</span></div><div class="sm">${dlab(x.d)}${x.sched?' 排定 '+x.sched:''}${x.logt?' 打卡 '+esc(x.logt):''}</div></div>`).join('')||'<p class="sm" style="margin:6px 0">沒有異常項目 🎉</p>');
- return chips+`<div class="c" style="text-align:left"><div class="t">${d.from==d.to?dlab(d.from):dlab(d.from)+' – '+dlab(d.to)} <span class="sm">（容許 ${d.tol} 分鐘）</span></div><div class="row" style="gap:0;text-align:center;margin:8px 0"><div style="flex:1"><div class="big" style="font-size:24px">${c.ok}/${c.shifts}</div><div class="sm">正常</div></div><div style="flex:1"><div class="big" style="font-size:24px">${c.late+c.early}</div><div class="sm">遲到／早退</div></div><div style="flex:1"><div class="big" style="font-size:24px">${c.absent}</div><div class="sm">缺勤</div></div><div style="flex:1"><div class="big" style="font-size:24px">${c.extra}</div><div class="sm">排班外</div></div></div>
+  :(list.map(x=>`<div class="pr" style="cursor:default"><div class="h"><span><b>${esc(sn(x.n))}</b><span class="tag">${esc(x.g||'—')}</span></span><span class="tag ${x.bad?'bad':x.st=='正常'||x.st=='上班中'?'on':''}">${esc(x.st)}</span></div><div class="sm">${dlab(x.d)}${x.sched?'　排定 '+x.sched:''}${x.logt?'　打卡 '+esc(x.logt):''}</div></div>`).join('')||'<p class="sm" style="margin:6px 0">沒有異常項目 🎉</p>');
+ return chips+`<div class="c" style="text-align:left"><div class="t">${d.from==d.to?dlab(d.from):dlab(d.from)+' – '+dlab(d.to)}　<span class="sm">（容許 ${d.tol} 分鐘）</span></div><div class="row" style="gap:0;text-align:center;margin:8px 0"><div style="flex:1"><div class="big" style="font-size:24px">${c.ok}/${c.shifts}</div><div class="sm">正常</div></div><div style="flex:1"><div class="big" style="font-size:24px">${c.late+c.early}</div><div class="sm">遲到／早退</div></div><div style="flex:1"><div class="big" style="font-size:24px">${c.absent}</div><div class="sm">缺勤</div></div><div style="flex:1"><div class="big" style="font-size:24px">${c.extra}</div><div class="sm">排班外</div></div></div>
  <label style="display:flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" style="width:auto;margin:0" ${a.all?'checked':''} onchange="ATT.all=this.checked;render()">連正常的也顯示</label>${body}</div>`}
 
 // ===== 事件委派與雪花動效 =====
